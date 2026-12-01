@@ -51,14 +51,14 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ### 3.3 Vitrine e checkout (consumidor)
 - Vitrine `/{slug}`: aberto/fechado pelo horário, pedido mínimo, categorias, **busca por nome**, produto indisponível com "volta em".
-- Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **frete pela tabela de distância** (valores definidos pelos sócios).
+- Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **taxa de entrega definida pela própria loja** (forma e valor são decisão da loja, já que ela combina com os entregadores dela).
 - Pagamento: entrega só Pix/cartão online; retirada também com maquininha no balcão.
 - Confirmação com número do pedido, **código de entrega** e **página de acompanhamento** em tempo real.
 - Pedir permissão de push depois do pagamento, explicando para que serve.
 
 ### 3.4 Painel da loja
 - Pedidos do dia em tempo real com som, ações de status (regras da seção 6.4 da v2), impressão 80 mm pelo navegador.
-- Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, pausar loja.
+- Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, **taxa de entrega** (forma e valor definidos pela loja), pausar loja.
 - Tela de integração (nível, última sincronização, erros, "sincronizar agora", upload de planilha).
 - **Entregadores próprios**: cadastrar, ativar/remover, valor combinado (só registro).
 - **Atendimento**: conversas do chat que a IA passou para humano, com aviso sonoro e push.
@@ -89,7 +89,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ### 3.9 Admin mínimo
 - Criar loja à mão, com segmento e nível de integração.
-- Configurações globais (tabela de frete, limite de distância).
+- Configurações globais da plataforma (sem tabela de frete no MVP: a taxa de entrega é da loja).
 - Visão de saúde das integrações e erros (Sentry ou similar).
 
 ## 4. O que fica fora do MVP
@@ -98,6 +98,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 |---|---|---|
 | Rede / frota de entregadores Jotta (despacho por raio, GPS, disputa entre autônomos) | Decisão do GG: plano mais caro, não no começo | Plano superior, depois do piloto |
 | Split do frete e retenção até o código de entrega | Só existe com entregador da rede | Junto com a rede |
+| Frete calculado por distância (tabela de frete e limite de distância) | Só faz sentido com a logística da Jotta; no MVP a taxa é da loja | Junto com a rede |
 | WhatsApp Cloud API (templates pagos, botão ACEITO) | Custo por mensagem | Se os sócios decidirem (decisão nova 4 e 5 do documento de mudança) |
 | Vendedores, comissão, onboarding com contrato digital, agendamento de implantação | Fase 2 da v2; no piloto a Jotta implanta a loja à mão | Fase 2 |
 | Assinatura recorrente da loja, inadimplência, cancelamento com retenção | Fase 2; no piloto a cobrança pode ser fora do sistema | Fase 2 |
@@ -132,7 +133,7 @@ Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente 
 - **Pronto quando:** os produtos reais da loja piloto (ou de uma cópia da base dela) aparecem no painel com preço e estoque certos.
 
 ### M3. Vitrine e checkout com pagamento
-- Vitrine, busca, sacola, revalidação de estoque, frete por distância, geocodificação.
+- Vitrine, busca, sacola, revalidação de estoque, taxa de entrega da loja, geocodificação.
 - Pagamento com o provider de desenvolvimento primeiro e depois o gateway escolhido em modo de teste (Pix + cartão + webhook idempotente).
 - Página de confirmação e acompanhamento.
 - **Pronto quando:** um pedido de teste é pago por Pix no ambiente de teste do gateway e aparece como pago.
@@ -188,7 +189,7 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 | Gateway de pagamento | Escolher depois da investigação (decisão 1) e abrir a conta da plataforma | Antes de M3 |
 | BrPDV | Jonatan, que tem o contato com a BrPDV, consegue a documentação técnica, o contato do fabricante e um ambiente/base de teste | Antes da segunda metade de M2 |
 | Loja piloto | Escolher a casa de ração/pet shop (decisão 15), de preferência com BrPDV e entregadores próprios; combinar o teste com o dono | Antes de M8, mas quanto antes melhor para usar dados reais em M2 |
-| Tabela de frete e limite de distância | Definir os valores (decisão 3) | Antes de M3 (dá para testar com valores provisórios) |
+| Taxa de entrega | Decidido: no MVP a taxa é da loja, que define forma e valor. A tabela de frete por distância (decisão 3) só entra com a logística da Jotta | Não bloqueia o MVP |
 | Margem de segurança e sincronização | Definir frequência, limite de estoque velho e margem padrão (decisões 17 e 18) | Durante M2 (com valores provisórios no teste) |
 | Recompra | Só lembrete ou cobrança automática, e com quantos dias de antecedência (decisão 24) | Antes de M7 |
 | Regras do chat | Quando a IA passa para humano, tempo de espera, o que fazer se ninguém responder (decisões novas 1 a 3 do documento de mudança) | Antes de M6 (usamos as propostas até lá) |

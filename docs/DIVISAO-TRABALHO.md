@@ -25,7 +25,7 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 | **Contrato de dados** | **Os dois juntos, antes do M1** (seção 3) | |
 | **M1 Fundação** | Admin mínimo: tela para criar loja | Projeto base, deploy, banco, migrações, login, papéis, RLS, segmentos |
 | **M2 Catálogo e integração** | Cadastro manual de produtos e tela de integração no painel | `InventoryConnector`: conector BrPDV ou planilha, sincronização, margem de segurança, log |
-| **M3 Vitrine e checkout** | Vitrine, busca, sacola, endereço, frete, página do pedido | `PaymentProvider`: Pix, cartão, webhook, estorno; revalidação de estoque no servidor |
+| **M3 Vitrine e checkout** | Vitrine, busca, sacola, endereço, taxa de entrega da loja, página do pedido | `PaymentProvider`: Pix, cartão, webhook, estorno; revalidação de estoque no servidor |
 | **M4 Painel e push** | Painel de pedidos em tempo real, impressão, fluxo "falta produto" | Devolução do pedido ao sistema da loja, `NotificationProvider` (push) |
 | **M5 Entregador** | Tela PWA do entregador, aceite, código de entrega | Regra "primeiro que aceitar leva" no banco, tentativas limitadas do código |
 | **M6 Chat IA** | Janela de chat, tela de atendimento no painel | `ChatProvider`: IA com dados da loja, limites de custo, registro das conversas |
