@@ -2,7 +2,7 @@
 
 **Data:** 26/11/2026 · **Sócios:** GG e Jonatan, em partes iguais
 **Base:** ESPECIFICACAO-v2.md e MUDANCA-ATENDIMENTO-SITE.md (pasta Jotta Sistemas no Drive)
-**Situação:** proposta para GG e Jonatan revisarem. Itens marcados **(proposta)** ainda não foram decididos. Nenhum preço, mensalidade ou taxa foi definido neste plano: esses valores continuam nas decisões em aberto (seção 15 da v2).
+**Situação:** proposta para GG e Jonatan revisarem. Itens marcados **(proposta)** ainda não foram decididos. Fora a taxa de conveniência (seção 3.3, valor inicial R$ 1,99), nenhum preço, mensalidade ou taxa foi definido neste plano: esses valores continuam nas decisões em aberto (seção 15 da v2).
 
 ---
 
@@ -19,7 +19,7 @@ O MVP é o menor sistema que permite **uma casa de ração / pet shop piloto** v
 
 Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. Isso tira do caminho os pontos mais caros e mais difíceis da v2 (split do frete, despacho por raio, templates pagos) e deixa o MVP bem menor do que a Fase 1 original.
 
-## 2. Premissas (decisões do GG já tomadas)
+## 2. Premissas (decisões já tomadas)
 
 | # | Decisão | Efeito no plano |
 |---|---|---|
@@ -231,7 +231,7 @@ Comissão e retenção (7, 8), inadimplência (9), taxa por pedido (11), dinheir
 | **BrPDV sem API** ou com acesso difícil | Atraso em M2 ou conector só por planilha | Investigar no M0; ter o nível arquivo e o manual como plano B; usar a relação de revenda para pedir acesso técnico |
 | **Estoque desatualizado** (vendeu no balcão e ainda aparece no site) | Cancelamentos e cliente insatisfeito | Margem de segurança, revalidação no checkout, alerta de estoque velho, "falta produto" rápido |
 | **Gateway** não deixar o dinheiro cair direto na loja de forma simples, ou exigir que a loja abra conta própria | Atrito na implantação | Critério principal da investigação; testar a abertura de conta com a loja piloto |
-| **Plano gratuito do Vercel (Hobby) não permite uso comercial**, e o projeto gratuito do Supabase é pausado após dias sem uso e tem limites de banco | Piloto real fora dos termos ou fora do ar | Usar os planos gratuitos no desenvolvimento e prever planos pagos antes do piloto real (valores a levantar com o GG) |
+| **Plano gratuito do Vercel (Hobby) não permite uso comercial**, e o projeto gratuito do Supabase é pausado após dias sem uso e tem limites de banco | Piloto real fora dos termos ou fora do ar | Usar os planos gratuitos no desenvolvimento e prever planos pagos antes do piloto real (valores a levantar pelos sócios) |
 | **Custo da IA** subir com abuso do chat | Custo variável por loja | Limite por conversa e por loja, modelo leve, respostas só com dados da loja, monitoramento no admin |
 | **IA responder errado** (preço, prazo, promessa) | Problema com cliente | IA só lê dados do sistema, não promete nada fora deles, passa para humano em reclamação/estorno |
 | **Loja piloto não responder o chat** | Cliente sem atendimento | Fallback para o WhatsApp da loja depois do tempo de espera (proposta) |
@@ -259,6 +259,6 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 
 ## 10. Próximos passos
 
-1. GG e Jonatan revisam este plano e responde os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
+1. GG e Jonatan revisam este plano e respondem os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
 2. Em paralelo: fazer as duas investigações do M0 (gateway e BrPDV) e entregar cada uma como recomendação para os sócios decidirem.
 3. Assim que houver repositório: começar o M1.

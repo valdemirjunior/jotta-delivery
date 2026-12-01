@@ -2,7 +2,7 @@
 
 **Data:** 26/11/2026
 **Complementa:** ESPECIFICACAO-v2.md (seções 6.1, 6.5 e 13.2)
-**Situação:** fluxo definido pelo GG. Itens marcados **(proposta)** ainda não foram decididos e entram na lista de decisões em aberto.
+**Situação:** fluxo proposto pelo GG e adotado pelos sócios. Itens marcados **(proposta)** ainda não foram decididos e entram na lista de decisões em aberto.
 
 ---
 
@@ -135,7 +135,7 @@ Pontos ainda não decididos **(proposta)**:
 | 13.2 WhatsApp Cloud API | Templates de consumidor (`pedido_*`, segmentos) | Templates de consumidor deixam de ser necessários |
 | 14 Fase 1, item 1.7 | Avisos ao consumidor pelo WhatsApp | Avisos por push + chat com IA e passagem para humano |
 
-**Fora do escopo desta mudança (decisão em aberto):** as mensagens do sistema para **entregadores** (nova corrida com botão ACEITO), **vendedores**, **donos de loja** (relatórios, contrato, mensalidade) e o **código de verificação** de login continuam descritos na v2 como WhatsApp. Se também vão para push ou outro canal ainda precisa ser decidido pelo GG.
+**Fora do escopo desta mudança (decisão em aberto):** as mensagens do sistema para **entregadores** (nova corrida com botão ACEITO), **vendedores**, **donos de loja** (relatórios, contrato, mensalidade) e o **código de verificação** de login continuam descritos na v2 como WhatsApp. Se também vão para push ou outro canal ainda precisa ser decidido pelos sócios.
 
 ## 5. Coerência com as decisões já tomadas
 
