@@ -89,6 +89,11 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - A página do pedido sempre mostra o status atual, para quem não aceitar push ou estiver no iPhone sem o app instalado.
 
 ### 3.7 Chat no site
+- **Como a IA funciona** (definido em 01/12/2026): ela não sabe nada de cabeça; consulta os dados da loja na hora por ferramentas (buscar produto, ver o pedido do próprio cliente, informações da loja, colocar na sacola, chamar atendente) e responde só com o que encontrou. Respostas podem trazer cards de produto com botão "+".
+- **Botões de resposta rápida** (horário, taxa de entrega, meu pedido) resolvem as dúvidas comuns sem chamar a IA, com custo zero. Para a IA vão só as últimas mensagens e os produtos encontrados, nunca o catálogo inteiro.
+- **Nunca**: dar desconto, mudar pedido, prometer prazo não informado pela loja, mostrar dados de outro cliente ou indicar remédio (saúde do animal → veterinário + atendente).
+- **Atendimento no painel**: lista de conversas (esperando você, resolvido pela IA, encerrado), motivo da passagem, respostas prontas, ver pedido, encerrar; e a lista de **perguntas que a IA não soube responder**, para o lojista completar.
+- Protótipo: chat em https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X#play-Main (botão "Dúvidas?") e Atendimento em #play-Painel.
 - Janela de chat na vitrine, sacola e página do pedido.
 - IA com modelo leve (ex.: Claude Haiku) respondendo **só com dados da loja**: catálogo, estoque, horário, frete, status do pedido do próprio cliente.
 - Passagem para humano no painel da loja. Regras de passagem e de espera seguem como **(proposta)** do documento de mudança até os sócios decidirem.
