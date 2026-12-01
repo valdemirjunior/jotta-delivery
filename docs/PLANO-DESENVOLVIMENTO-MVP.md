@@ -222,6 +222,7 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 | Canal dos entregadores | Decidido em 01/12/2026: a loja chama os entregadores do jeito de hoje; sem push de corrida no MVP | — |
 | Procedimento sem código de entrega | Confirmar a regra "loja confirma com justificativa" (decisão 10) | Antes de M5 |
 | Textos legais | Termos de uso, política de privacidade (decisão 12), com advogado | Antes de M8 |
+| CNPJ da Jotta | Abrir o CNPJ da Jotta (decidido em 01/12/2026), que será o titular da conta da Jotta no Asaas e recebe a taxa de conveniência. Confirmar com o contador o tipo de empresa | Antes de M8 (gateway em produção); o desenvolvimento usa o sandbox do Asaas |
 | Nome e domínio | Nome final e domínio (decisão 13) | Antes de M8 (o teste usa o domínio do Vercel) |
 | Cobrança da loja piloto | Como a loja piloto paga durante o teste (fora do sistema, gratuito etc.); valores continuam em aberto (decisões 6 e 19) | Antes de M8 |
 | Jotta Atende | Dizer se os conectores do Jotta Atende (planejado pelo Jonatan) e os do Delivery devem ser o mesmo código | Antes de M2, para não fazer duas vezes |

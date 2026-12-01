@@ -268,7 +268,7 @@ O Jonatan transforma isso em um arquivo de dados iniciais (seed) do banco.
 ## 11. Decisões do encontro (01/12/2026)
 
 1. **Nomes no código em português**, sem acento, como neste documento, em todo o banco e no contrato. Palavras do próprio Next.js e do Supabase continuam em inglês.
-2. **Gateway: Asaas.** O Jonatan confirma na tarefa #3 que o Asaas atende às duas exigências: a taxa de conveniência chega inteira para a Jotta e a taxa do cartão sai só da parte da loja. **Em aberto:** em nome de quem fica a conta da Jotta (o ideal é o CNPJ da empresa; confirmar com o contador).
+2. **Gateway: Asaas.** O Jonatan confirma na tarefa #3 que o Asaas atende às duas exigências: a taxa de conveniência chega inteira para a Jotta e a taxa do cartão sai só da parte da loja. A conta da Jotta no Asaas fica no **CNPJ da Jotta, que os sócios vão abrir**. Até lá, o desenvolvimento usa o ambiente de testes (sandbox) do Asaas.
 3. **Cliente: só nome e telefone dentro de cada pedido** (`orders.cliente_nome`, `orders.cliente_telefone`). A ficha de cliente separada (`customers`) fica para quando vierem o lembrete de recompra ou o login.
 4. **Conectores:** construídos no próprio jotta-delivery, numa pasta separada e seguindo a interface `InventoryConnector`, para o Jotta Atende poder reaproveitar depois. Onde ficam no futuro se decide quando o Jotta Atende precisar; não trava o MVP.
 5. **Dados de teste:** o Jonatan monta o arquivo de dados iniciais (seed) com a loja da seção 10, junto com a base do projeto (tarefa #6). Base e dados de teste ficam prontos juntos, e isso libera o GG para começar a vitrine (tarefa #9).
