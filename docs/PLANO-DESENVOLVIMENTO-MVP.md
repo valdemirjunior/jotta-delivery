@@ -65,6 +65,8 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - **Histórico de pedidos do cliente** na vitrine (com "Repetir pedido"), salvo **no armazenamento do navegador do celular**, sem conta. Decidido pelos sócios em 01/12/2026. Limites: vale só naquele aparelho e navegador, some se o cliente limpar os dados, e o Safari do iPhone pode apagar após cerca de 7 dias sem uso (exceto com o atalho na tela de início). Ler o cadastro de clientes da loja fica para depois, com confirmação por código e cuidado com a LGPD.
 
 ### 3.4 Painel da loja
+- **Celular primeiro, mas também no computador** (decidido em 01/12/2026): o lojista deve usar mais pelo celular, mas o painel precisa funcionar bem no desktop (tela larga). Protótipo: https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X#play-Painel
+- **Botão "Atualizar"** no topo do painel: busca no sistema da loja as quantidades de estoque **e inclui na vitrine os produtos novos** que não existiam antes, **sem o lojista preencher nada** (nome, preço, estoque e categoria vêm do sistema dele). Mostra um resumo do que mudou. Foto e esconder produto continuam opcionais na tela de Produtos. Vale para os níveis API e planilha; no nível manual não há o que buscar.
 - Pedidos do dia em tempo real com som, ações de status (regras da seção 6.4 da v2), impressão 80 mm pelo navegador.
 - Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, **taxa de entrega** (forma e valor definidos pela loja), pausar loja.
 - Tela de integração (nível, última sincronização, erros, "sincronizar agora", upload de planilha).
