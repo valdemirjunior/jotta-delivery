@@ -1,8 +1,8 @@
 # Plano de desenvolvimento do MVP: Jotta Delivery
 
-**Data:** 26/11/2026 · **Dono do produto:** GG
+**Data:** 26/11/2026 · **Sócios:** GG e Jonatan, em partes iguais
 **Base:** ESPECIFICACAO-v2.md e MUDANCA-ATENDIMENTO-SITE.md (pasta Jotta Sistemas no Drive)
-**Situação:** proposta para o GG revisar. Itens marcados **(proposta)** ainda não foram decididos. Nenhum preço, mensalidade ou taxa foi definido neste plano: esses valores continuam nas decisões em aberto (seção 15 da v2).
+**Situação:** proposta para GG e Jonatan revisarem. Itens marcados **(proposta)** ainda não foram decididos. Nenhum preço, mensalidade ou taxa foi definido neste plano: esses valores continuam nas decisões em aberto (seção 15 da v2).
 
 ---
 
@@ -31,7 +31,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 | 6 | Plano básico: **loja usa os próprios entregadores** | Sem rede de entregadores, sem despacho por raio, sem split do frete. |
 | 7 | **Frota/catálogo de entregadores Jotta** é plano mais caro e **não entra no começo** | Fica para depois do MVP. |
 | 8 | Stack: **Next.js, Supabase, Vercel** | Mantida. |
-| 9 | **Entrega só com Pix ou cartão online**, sem dinheiro | Mantida da v2. |
+| 9 | **Entrega só com Pix ou cartão online**, sem dinheiro | Mantida da v2. Na retirada, o pagamento pode ser combinado com a loja. |
 
 ## 3. Escopo do MVP (o que entra)
 
@@ -51,20 +51,33 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ### 3.3 Vitrine e checkout (consumidor)
 - Vitrine `/{slug}`: aberto/fechado pelo horário, pedido mínimo, categorias, **busca por nome**, produto indisponível com "volta em".
-- Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **frete pela tabela de distância** (valores definidos pelo GG).
+- **Menu lateral de categorias** (decidido em 01/12/2026): categorias vêm do sistema de cada loja, agrupadas por bicho quando fizer sentido (Cães, Gatos, Mais categorias), com "Outras categorias" para o resto e "Ver tudo". Remédio veterinário não aparece (só "Saúde e higiene" de venda livre). Banho e tosa é serviço: item "Agendar banho e tosa" que abre o WhatsApp da loja. No fim do menu: Meus pedidos, Falar no WhatsApp, horário e endereço.
+- Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **taxa de entrega definida pela própria loja** (forma e valor são decisão da loja, já que ela combina com os entregadores dela).
 - Pagamento: entrega só Pix/cartão online; retirada também com maquininha no balcão.
 - Confirmação com número do pedido, **código de entrega** e **página de acompanhamento** em tempo real.
 - Pedir permissão de push depois do pagamento, explicando para que serve.
+- **Sacola e checkout** (decidido em 01/12/2026, protótipo: https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X):
+  - **Taxa de conveniência** cobrada do cliente em cada pedido. É a receita da Jotta. Valor inicial R$ 1,99, configurável no admin porque pode mudar. Como o dinheiro do pedido vai para a conta da loja, o gateway precisa separar essa taxa para a Jotta (split) já no MVP.
+  - **Cupom da loja:** cada lojista cria os próprios cupons no painel, de forma fácil e por cliques: nome digitado pelo lojista, tipo (% de desconto, R$ de desconto ou frete grátis), valor, onde vale (toda a loja, categorias ou produtos escolhidos), pedido mínimo, validade e quantidade de usos, com prévia de como o cliente vai ver. Liga e desliga cada cupom. O desconto sai do valor da loja. **Divulgar nas redes:** a Jotta gera a arte quadrada do cupom com o link da vitrine e o texto da postagem, para compartilhar no WhatsApp ou Instagram (pela janela de compartilhar do celular), baixar a imagem ou copiar o texto.
+  - **O lojista assume o risco do cupom.** Por padrão, qualquer cliente usa e o limite é pela quantidade total de usos. Opção **"Só clientes cadastrados na loja"**, disponível quando a Jotta consegue ler o cadastro de clientes do sistema da loja: na sacola o cliente informa CPF ou telefone e a Jotta só confere se ele está no cadastro (sem mostrar nenhum dado); com isso também dá para limitar a "1 uso por cliente". Ler o cadastro de clientes exige o contrato com a loja previsto na LGPD.
+  - **Cartão e parcelamento:** cada lojista decide no painel se oferece parcelamento e em até quantas vezes. As taxas do cartão e do parcelamento são da loja ou do cliente: o lojista escolhe se assume ou se repassa ao cliente (que então vê o acréscimo antes de pagar). **A Jotta nunca assume essas taxas**: a taxa de conveniência chega inteira para a Jotta no split. Os dados do cartão são digitados no campo seguro do gateway (tokenização) e nunca passam pelo servidor da Jotta.
+  - **Retirada:** o cliente escolhe pagar no app ou combinar o pagamento com a loja. Pagando no app, a loja já deixa o pedido separado para entregar quando o cliente chegar.
+  - **Pago na loja:** o lojista fecha o pedido no painel do Jotta quando o cliente paga. Isso gera a cobrança da taxa de conveniência para a loja, que se acumula e é paga junto com a mensalidade. Para não depender só do lojista, 24 horas depois do pedido o Jotta pergunta ao cliente (push e página do pedido) se ele retirou o pedido e pede uma avaliação; a confirmação do cliente também gera a cobrança. Vale o que acontecer primeiro (lojista fecha ou cliente confirma), e a taxa é registrada uma vez só. Sem confirmação do cliente e sem fechamento pelo lojista, **não há cobrança**, para evitar cobrança indevida. A avaliação é interna, não pública. No MVP basta o registro e o extrato dessas taxas por loja; a cobrança automática junto com a mensalidade entra com a assinatura recorrente (Fase 2).
+- **Histórico de pedidos do cliente** na vitrine (com "Repetir pedido"), salvo **no armazenamento do navegador do celular**, sem conta. Decidido pelos sócios em 01/12/2026. Limites: vale só naquele aparelho e navegador, some se o cliente limpar os dados, e o Safari do iPhone pode apagar após cerca de 7 dias sem uso (exceto com o atalho na tela de início). Ler o cadastro de clientes da loja fica para depois, com confirmação por código e cuidado com a LGPD.
 
 ### 3.4 Painel da loja
+- **Celular primeiro, mas também no computador** (decidido em 01/12/2026): o lojista deve usar mais pelo celular, mas o painel precisa funcionar bem no desktop (tela larga). Protótipo: https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X#play-Painel
+- **Botão "Atualizar"** no topo do painel: busca no sistema da loja as quantidades de estoque **e inclui na vitrine os produtos novos** que não existiam antes, **sem o lojista preencher nada** (nome, preço, estoque e categoria vêm do sistema dele). Mostra um resumo do que mudou. Foto e esconder produto continuam opcionais na tela de Produtos. Vale para os níveis API e planilha; no nível manual não há o que buscar.
+- **Fotos dos produtos** (decidido em 01/12/2026): se o sistema da loja não tiver foto, o lojista pode enviar a dele. Com a **permissão do lojista** (interruptor na tela de Produtos), a Jotta busca a foto automaticamente pelo **código de barras (GTIN/EAN)** em bancos de produtos (a avaliar: Bluesoft Cosmos, API da GS1 Brasil) e mostra como sugestão; a foto só vai para a vitrine depois que o lojista confirma ("Usar esta foto" / "Não é esta"). Sem foto, o produto aparece com um ícone padrão.
 - Pedidos do dia em tempo real com som, ações de status (regras da seção 6.4 da v2), impressão 80 mm pelo navegador.
-- Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, pausar loja.
+- **Configurações** (protótipo em 01/12/2026), tudo por toque, em seções que abrem e fecham: dados da loja (logo, WhatsApp, link da vitrine e texto pronto para a saudação do WhatsApp Business); horário; entrega e retirada (liga/desliga, taxa fixa ou por bairro, entrega grátis acima de um valor); pedido mínimo; pagamentos (Pix, cartão, pagar na loja, parcelamento, quem assume a taxa do cartão); integração (frequência da atualização automática e margem de segurança do estoque); avisos (som, celular, atendimento); conta Jotta (plano, mensalidade e taxa de conveniência, só leitura).
+- Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, **taxa de entrega** (forma e valor definidos pela loja), pausar loja.
 - Tela de integração (nível, última sincronização, erros, "sincronizar agora", upload de planilha).
 - **Entregadores próprios**: cadastrar, ativar/remover, valor combinado (só registro).
 - **Atendimento**: conversas do chat que a IA passou para humano, com aviso sonoro e push.
 - **Falta produto** (seção 9.2 da v2), com estorno integral.
 - Link da vitrine e texto sugerido para a saudação do WhatsApp Business.
-- Indicadores simples do dia (pedidos, faturamento).
+- **Relatórios** (protótipo em 01/12/2026): período (hoje, 7 dias, 30 dias); vendido, pedidos, ticket médio e cancelados com comparação ao período anterior; gráfico de vendas por hora/dia/semana; mais vendidos; entrega x retirada e formas de pagamento; uso e desconto de cada cupom; extrato das taxas de conveniência (pagas no app, já descontadas, e pagas na loja, que vão para a mensalidade); baixar planilha e enviar resumo por WhatsApp. Só vendas feitas pela Jotta; as do balcão continuam no sistema da loja.
 
 ### 3.5 Tela do entregador próprio (PWA)
 - Login, disponível/indisponível, aviso de corrida por **push**, aceitar corrida, ver loja e endereço, campo do **código de entrega**, histórico simples.
@@ -76,29 +89,36 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - A página do pedido sempre mostra o status atual, para quem não aceitar push ou estiver no iPhone sem o app instalado.
 
 ### 3.7 Chat no site
+- **Como a IA funciona** (definido em 01/12/2026): ela não sabe nada de cabeça; consulta os dados da loja na hora por ferramentas (buscar produto, ver o pedido do próprio cliente, informações da loja, colocar na sacola, chamar atendente) e responde só com o que encontrou. Respostas podem trazer cards de produto com botão "+".
+- **Botões de resposta rápida** (horário, taxa de entrega, meu pedido) resolvem as dúvidas comuns sem chamar a IA, com custo zero. Para a IA vão só as últimas mensagens e os produtos encontrados, nunca o catálogo inteiro.
+- **Nunca**: dar desconto, mudar pedido, prometer prazo não informado pela loja, mostrar dados de outro cliente ou indicar remédio (saúde do animal → veterinário + atendente).
+- **Atendimento no painel**: lista de conversas (esperando você, resolvido pela IA, encerrado), motivo da passagem, respostas prontas, ver pedido, encerrar; e a lista de **perguntas que a IA não soube responder**, para o lojista completar.
+- Protótipo: chat em https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X#play-Main (botão "Dúvidas?") e Atendimento em #play-Painel.
 - Janela de chat na vitrine, sacola e página do pedido.
 - IA com modelo leve (ex.: Claude Haiku) respondendo **só com dados da loja**: catálogo, estoque, horário, frete, status do pedido do próprio cliente.
-- Passagem para humano no painel da loja. Regras de passagem e de espera seguem como **(proposta)** do documento de mudança até o GG decidir.
+- Passagem para humano no painel da loja. Regras de passagem e de espera seguem como **(proposta)** do documento de mudança até os sócios decidirem.
 - Limite de uso por loja e por conversa, para o custo de IA não fugir do controle.
 
 ### 3.8 Módulo ração/pet
 - Bloqueio de `medicamento_veterinario` na vitrine.
-- **Repetir pedido** (botão na confirmação).
-- Lembrete de recompra **por push** **(proposta)**, só com opt-in, se o GG decidir que é só lembrete (decisão 24). Cobrança recorrente automática fica fora do MVP.
+- **Repetir pedido** (botão na confirmação e no histórico da vitrine).
+- Lembrete de recompra **por push** **(proposta)**, só com opt-in, se os sócios decidirem que é só lembrete (decisão 24). Cobrança recorrente automática fica fora do MVP.
 - "Entrega pesada" vira só um aviso ao entregador próprio **(proposta)**, já que não há despacho por veículo sem a rede.
 
 ### 3.9 Admin mínimo
 - Criar loja à mão, com segmento e nível de integração.
-- Configurações globais (tabela de frete, limite de distância).
+- Configurações globais da plataforma (sem tabela de frete no MVP: a taxa de entrega é da loja).
 - Visão de saúde das integrações e erros (Sentry ou similar).
 
 ## 4. O que fica fora do MVP
 
 | Fica fora | Por quê | Quando entra |
 |---|---|---|
+| Tela de Entregadores no painel (decidido em 01/12/2026: fica para outro momento) | O cadastro dos entregadores próprios entra depois | A definir |
 | Rede / frota de entregadores Jotta (despacho por raio, GPS, disputa entre autônomos) | Decisão do GG: plano mais caro, não no começo | Plano superior, depois do piloto |
 | Split do frete e retenção até o código de entrega | Só existe com entregador da rede | Junto com a rede |
-| WhatsApp Cloud API (templates pagos, botão ACEITO) | Custo por mensagem | Se o GG decidir (decisão nova 4 e 5 do documento de mudança) |
+| Frete calculado por distância (tabela de frete e limite de distância) | Só faz sentido com a logística da Jotta; no MVP a taxa é da loja | Junto com a rede |
+| WhatsApp Cloud API (templates pagos, botão ACEITO) | Custo por mensagem | Se os sócios decidirem (decisão nova 4 e 5 do documento de mudança) |
 | Vendedores, comissão, onboarding com contrato digital, agendamento de implantação | Fase 2 da v2; no piloto a Jotta implanta a loja à mão | Fase 2 |
 | Assinatura recorrente da loja, inadimplência, cancelamento com retenção | Fase 2; no piloto a cobrança pode ser fora do sistema | Fase 2 |
 | Relatórios automáticos no WhatsApp | Custo e Fase 2 | Fase 2, provavelmente por e-mail/push |
@@ -110,11 +130,11 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ## 5. Fases e marcos
 
-Cada marco termina com algo que o GG consegue abrir e testar no ambiente de teste.
+Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente de teste.
 
 ### M0. Preparação (decisões e contas)
-- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **O GG decide.**
-- **Investigação do BrPDV**: o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. **O GG decide** o primeiro conector.
+- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, **split da taxa de conveniência para a Jotta**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
+- **Investigação do BrPDV**: o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. O contato com a BrPDV é do Jonatan. **Os sócios decidem** o primeiro conector.
 - GG cria o repositório no GitHub e as contas (seção 7).
 - Escolher a loja piloto e, de preferência, uma que use BrPDV.
 - **Pronto quando:** gateway escolhido, conector escolhido, repositório e contas criados, loja piloto confirmada.
@@ -132,7 +152,7 @@ Cada marco termina com algo que o GG consegue abrir e testar no ambiente de test
 - **Pronto quando:** os produtos reais da loja piloto (ou de uma cópia da base dela) aparecem no painel com preço e estoque certos.
 
 ### M3. Vitrine e checkout com pagamento
-- Vitrine, busca, sacola, revalidação de estoque, frete por distância, geocodificação.
+- Vitrine, busca, sacola, revalidação de estoque, taxa de entrega da loja, geocodificação.
 - Pagamento com o provider de desenvolvimento primeiro e depois o gateway escolhido em modo de teste (Pix + cartão + webhook idempotente).
 - Página de confirmação e acompanhamento.
 - **Pronto quando:** um pedido de teste é pago por Pix no ambiente de teste do gateway e aparece como pago.
@@ -155,7 +175,7 @@ Cada marco termina com algo que o GG consegue abrir e testar no ambiente de test
 
 ### M7. Módulo ração/pet e acabamento
 - Bloqueio de remédio veterinário, repetir pedido, lembrete de recompra por push (se decidido), aviso de entrega pesada.
-- Revisão de segurança (pagamento, webhooks, RLS, credenciais do conector), monitoramento de erros, textos legais provisórios trocados pelos do GG.
+- Revisão de segurança (pagamento, webhooks, RLS, credenciais do conector), monitoramento de erros, textos legais provisórios trocados pelos definitivos.
 - Revisão do protótipo para refletir integração, push e chat.
 - **Pronto quando:** o fluxo completo roda de ponta a ponta no ambiente de teste sem ajuda do desenvolvedor.
 
@@ -179,16 +199,16 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 - M6 depende só da vitrine (M3) e pode correr em paralelo.
 - M8 depende de tudo e da loja piloto pronta para implantar.
 
-## 7. O que depende do GG
+## 7. O que depende dos sócios
 
-| Item | O que o GG precisa fazer ou decidir | Quando bloqueia |
+| Item | O que os sócios precisam fazer ou decidir | Quando bloqueia |
 |---|---|---|
 | Repositório | Criar o repositório no GitHub e dar acesso ao Claude | Antes de M1 |
 | Contas de infraestrutura | Supabase, Vercel, Google Cloud (Geocoding, exige cartão), conta de API de IA (Anthropic), Sentry. Idealmente no nome da empresa | Supabase/Vercel antes de M1; Google antes de M3; IA antes de M6 |
 | Gateway de pagamento | Escolher depois da investigação (decisão 1) e abrir a conta da plataforma | Antes de M3 |
-| BrPDV | Conseguir documentação técnica, contato do fabricante e um ambiente/base de teste | Antes da segunda metade de M2 |
+| BrPDV | Jonatan, que tem o contato com a BrPDV, consegue a documentação técnica, o contato do fabricante e um ambiente/base de teste | Antes da segunda metade de M2 |
 | Loja piloto | Escolher a casa de ração/pet shop (decisão 15), de preferência com BrPDV e entregadores próprios; combinar o teste com o dono | Antes de M8, mas quanto antes melhor para usar dados reais em M2 |
-| Tabela de frete e limite de distância | Definir os valores (decisão 3) | Antes de M3 (dá para testar com valores provisórios) |
+| Taxa de entrega | Decidido: no MVP a taxa é da loja, que define forma e valor. A tabela de frete por distância (decisão 3) só entra com a logística da Jotta | Não bloqueia o MVP |
 | Margem de segurança e sincronização | Definir frequência, limite de estoque velho e margem padrão (decisões 17 e 18) | Durante M2 (com valores provisórios no teste) |
 | Recompra | Só lembrete ou cobrança automática, e com quantos dias de antecedência (decisão 24) | Antes de M7 |
 | Regras do chat | Quando a IA passa para humano, tempo de espera, o que fazer se ninguém responder (decisões novas 1 a 3 do documento de mudança) | Antes de M6 (usamos as propostas até lá) |
@@ -215,7 +235,7 @@ Comissão e retenção (7, 8), inadimplência (9), taxa por pedido (11), dinheir
 | **Custo da IA** subir com abuso do chat | Custo variável por loja | Limite por conversa e por loja, modelo leve, respostas só com dados da loja, monitoramento no admin |
 | **IA responder errado** (preço, prazo, promessa) | Problema com cliente | IA só lê dados do sistema, não promete nada fora deles, passa para humano em reclamação/estorno |
 | **Loja piloto não responder o chat** | Cliente sem atendimento | Fallback para o WhatsApp da loja depois do tempo de espera (proposta) |
-| **Escopo crescer** (rede, vendedores, outros segmentos entrando cedo) | MVP atrasa | Seção 4 como lista do que fica fora; qualquer item novo passa pelo GG |
+| **Escopo crescer** (rede, vendedores, outros segmentos entrando cedo) | MVP atrasa | Seção 4 como lista do que fica fora; qualquer item novo passa pelos dois sócios |
 | **Segurança** em pagamento, webhooks, RLS e credenciais do ERP | Prejuízo e vazamento de dados | Revisão por desenvolvedor experiente antes do piloto (seção 16 da v2) |
 | **Divergência com o Jotta Atende** (outro público, outra stack proposta) | Trabalho duplicado | Alinhar com o Jonatan o conector BrPDV e o que é compartilhado |
 
@@ -225,7 +245,7 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 
 | Marco | Tamanho | Observação |
 |---|---|---|
-| M0 Preparação | P (dev) | O tempo depende mais das respostas do GG, do BrPDV e do gateway do que de código |
+| M0 Preparação | P (dev) | O tempo depende mais das respostas dos sócios, do BrPDV e do gateway do que de código |
 | M1 Fundação | M | RLS e papéis bem feitos poupam retrabalho |
 | M2 Catálogo e integração | G | Maior incerteza do plano; depende do BrPDV |
 | M3 Vitrine e checkout | G | Pagamento e webhooks exigem cuidado |
@@ -239,6 +259,6 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 
 ## 10. Próximos passos
 
-1. GG revisa este plano e responde os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
-2. Em paralelo: fazer as duas investigações do M0 (gateway e BrPDV) e entregar cada uma como recomendação para o GG decidir.
+1. GG e Jonatan revisam este plano e responde os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
+2. Em paralelo: fazer as duas investigações do M0 (gateway e BrPDV) e entregar cada uma como recomendação para os sócios decidirem.
 3. Assim que houver repositório: começar o M1.

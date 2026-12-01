@@ -1,10 +1,10 @@
 # Especificação: Jotta, delivery para o comércio local
 
-Versão 2.0 · novembro/2026 · dono do produto: GG
+Versão 2.0 · novembro/2026 · sócios: GG e Jonatan, em partes iguais
 
 > Documento de referência para o desenvolvimento. As regras de negócio aqui foram definidas pelo GG.
 > O que ainda não foi decidido está na seção 15, "Decisões em aberto": **não invente valores para esses itens**.
-> Onde o texto diz **(proposta)**, é uma sugestão ainda não validada pelo GG.
+> Onde o texto diz **(proposta)**, é uma sugestão ainda não validada pelos sócios.
 
 ---
 
@@ -56,7 +56,7 @@ A plataforma é vendida por um **time de vendedores comissionados**, que ganham 
 | **Farmacêutico** | Profissional da farmácia com perfil de farmacêutico (só no perfil farmácia) | Painel da loja, fila de receitas | `/painel/receitas` |
 | **Entregador** | Motoboy autônomo da rede ou entregador próprio de uma loja | App do entregador (PWA) | `/entregador` |
 | **Vendedor** | Comercial comissionado | Painel do vendedor | `/vendedor` |
-| **Admin** | GG, dono da plataforma | Painel administrativo | `/admin` |
+| **Admin** | GG e Jonatan, sócios da plataforma | Painel administrativo | `/admin` |
 | **Contratante** | Dono da loja durante o cadastro | Página de cadastro e contrato | `/c/{token}` |
 
 Login: Supabase Auth. Loja, farmacêutico, vendedor, entregador e admin entram com **telefone (código por WhatsApp) ou e-mail**. O consumidor não precisa de conta: identifica-se por nome + WhatsApp no checkout.
@@ -355,7 +355,7 @@ No perfil **mercado de bairro**, a falta de um item não cancela o pedido inteir
 ## 11. Frete e raio (admin)
 
 ### 11.1 Tabela de frete
-- Faixas por distância da loja até o cliente, editáveis pelo admin. Exemplo **provisório** (valores a definir pelo GG):
+- Faixas por distância da loja até o cliente, editáveis pelo admin. Exemplo **provisório** (valores a definir pelos sócios):
 
 | Distância | Frete |
 |---|---|
@@ -386,7 +386,7 @@ No perfil **mercado de bairro**, a falta de um item não cancela o pedido inteir
 2. A página do contratante tem 6 etapas:
    1. **Dados**: CNPJ com busca automática (BrasilAPI) da razão social e do endereço; responsável; WhatsApp; e-mail; confirmação do segmento.
    2. **Sistema da loja** (novo): "Qual sistema você usa para estoque e caixa?" com lista dos sistemas suportados, "outro" e "não uso sistema". Define o nível de integração (seção 4.2) e o que a implantação vai preparar.
-   3. **Termos de uso e contrato** (versão vigente), com a caixa "Li e aceito". O texto do contrato **será fornecido pelo GG** (revisado por advogado); usar um texto de exemplo até lá.
+   3. **Termos de uso e contrato** (versão vigente), com a caixa "Li e aceito". O texto do contrato **será fornecido pelos sócios** (revisado por advogado); usar um texto de exemplo até lá.
    4. **Confirmação por código**: código de 6 dígitos enviado ao WhatsApp do responsável (template de autenticação).
    5. **Pagamento**: adesão + 1ª mensalidade por Pix ou cartão, com split da comissão do vendedor.
    6. **Agendamento da implantação**: o contratante escolhe dia útil e horário entre os horários livres do vendedor.
@@ -457,8 +457,8 @@ Implementação: job agendado (`pg_cron` → Edge Function) que monta os número
 
 ### Fase 1, MVP (testar com UMA loja do segmento piloto)
 O segmento recomendado para o piloto é **casa de ração / pet shop** (decisão em aberto, seção 15).
-- **1.0 Investigação do gateway**: comparar Mercado Pago, Asaas e Pagar.me nos requisitos da seção 13.1, especialmente reter/liberar o frete. Apresentar ao GG uma recomendação com prós e contras e taxas. **O GG decide.**
-- **1.0b Investigação da integração** (novo): levantar qual sistema a loja piloto usa e o que ele permite (API, exportação de arquivo, webhooks). Apresentar ao GG. **O GG decide** o primeiro conector.
+- **1.0 Investigação do gateway**: comparar Mercado Pago, Asaas e Pagar.me nos requisitos da seção 13.1, especialmente reter/liberar o frete. Apresentar aos sócios uma recomendação com prós e contras e taxas. **Os sócios decidem.**
+- **1.0b Investigação da integração** (novo): levantar qual sistema a loja piloto usa e o que ele permite (API, exportação de arquivo, webhooks). Apresentar aos sócios. **Os sócios decidem** o primeiro conector.
 - 1.1 Projeto base: Next.js + Supabase + Vercel, auth por telefone/e-mail, papéis, RLS, deploy de teste, **tabela de segmentos e estrutura de ganchos**.
 - 1.2 Admin mínimo: criar loja manualmente com segmento; configurações (tabela de frete, raio, tempo de aceite).
 - 1.3 **Integração**: nível manual + o primeiro conector (API ou arquivo); sincronização, margem de segurança, devolução do pedido.
@@ -487,7 +487,7 @@ O segmento recomendado para o piloto é **casa de ração / pet shop** (decisão
 - App nativo do entregador (GPS em segundo plano).
 - Emissão automática da NFS-e da plataforma (Focus NFe / NFE.io).
 
-## 15. Decisões em aberto (perguntar ao GG antes de implementar)
+## 15. Decisões em aberto (decidir com os sócios antes de implementar)
 
 **Mantidas da v1**
 1. **Gateway de pagamento**: Mercado Pago, Asaas ou Pagar.me (após a investigação 1.0).

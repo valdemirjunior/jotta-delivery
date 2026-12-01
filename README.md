@@ -24,6 +24,7 @@ Next.js (PWA), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
 | [docs/ESPECIFICACAO-v2.md](docs/ESPECIFICACAO-v2.md) | Especificação do produto (v2, multissegmento). A seção 15 lista as decisões em aberto. |
 | [docs/MUDANCA-ATENDIMENTO-SITE.md](docs/MUDANCA-ATENDIMENTO-SITE.md) | Saída do atendimento automatizado do WhatsApp para chat no site + push. |
 | [docs/PLANO-DESENVOLVIMENTO-MVP.md](docs/PLANO-DESENVOLVIMENTO-MVP.md) | Plano do MVP, marcos M0 a M8. |
+| [docs/DIVISAO-TRABALHO.md](docs/DIVISAO-TRABALHO.md) | Quem faz o quê entre GG e Jonatan em cada marco (proposta). |
 
 ## Como colaborar
 
