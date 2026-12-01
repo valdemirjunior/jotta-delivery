@@ -55,6 +55,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - Pagamento: entrega só Pix/cartão online; retirada também com maquininha no balcão.
 - Confirmação com número do pedido, **código de entrega** e **página de acompanhamento** em tempo real.
 - Pedir permissão de push depois do pagamento, explicando para que serve.
+- **Histórico de pedidos do cliente** na vitrine (com "Repetir pedido"), salvo **no armazenamento do navegador do celular**, sem conta. Decidido pelos sócios em 01/12/2026. Limites: vale só naquele aparelho e navegador, some se o cliente limpar os dados, e o Safari do iPhone pode apagar após cerca de 7 dias sem uso (exceto com o atalho na tela de início). Ler o cadastro de clientes da loja fica para depois, com confirmação por código e cuidado com a LGPD.
 
 ### 3.4 Painel da loja
 - Pedidos do dia em tempo real com som, ações de status (regras da seção 6.4 da v2), impressão 80 mm pelo navegador.
@@ -83,7 +84,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ### 3.8 Módulo ração/pet
 - Bloqueio de `medicamento_veterinario` na vitrine.
-- **Repetir pedido** (botão na confirmação).
+- **Repetir pedido** (botão na confirmação e no histórico da vitrine).
 - Lembrete de recompra **por push** **(proposta)**, só com opt-in, se os sócios decidirem que é só lembrete (decisão 24). Cobrança recorrente automática fica fora do MVP.
 - "Entrega pesada" vira só um aviso ao entregador próprio **(proposta)**, já que não há despacho por veículo sem a rede.
 
