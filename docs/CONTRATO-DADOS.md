@@ -132,7 +132,7 @@ Cada sincronização também grava uma linha em `inventory_sync_log` (especifica
 | status_pagamento | enum | `pendente` · `pago` · `estornado` · `estorno_parcial` · `a_combinar` (pago na loja) |
 | status | enum | ver 5.3 |
 | codigo_entrega_hash | texto | o código (ex.: 4827) nunca é guardado em texto puro |
-| courier_id | uuid | entregador próprio que aceitou |
+| entregador_nome | texto | opcional; anotado pela loja ao marcar "saiu para entrega" (sem cadastro de entregador no MVP) |
 | motivo_cancelamento | texto | ex.: `falta_produto`, `recusado_pela_loja` |
 | fechado_por | enum | só pedido pago na loja: `loja` · `cliente` · nulo (sem confirmação = sem cobrança) |
 | avaliacao | int | 1 a 5, interna |
@@ -149,7 +149,7 @@ Retirada: recebido → em_separacao → pronto_para_retirar → retirado
 Antes de sair/retirar, qualquer etapa → cancelado
 ```
 - Pedido Pix ou cartão só vira `recebido` depois do pagamento confirmado pelo gateway. Pedido `na_loja` vira `recebido` na hora.
-- `saiu_para_entrega → entregue`: só com o código de entrega digitado pelo entregador.
+- `em_separacao → saiu_para_entrega` e `saiu_para_entrega → entregue`: a loja marca no painel. No MVP não há tela de entregador: a loja chama os entregadores dela do jeito de hoje. **(proposta)** O cliente continua vendo o código de entrega, e a loja pode conferi-lo com o entregador antes de marcar "entregue".
 - `pronto_para_retirar → retirado`: a loja confirma no balcão (com o código) ou, no pago na loja, pelo botão "Fechar pedido".
 - Cada mudança grava uma linha em `order_events` (quem, quando, de qual etapa para qual).
 

@@ -13,8 +13,8 @@ O MVP é o menor sistema que permite **uma casa de ração / pet shop piloto** v
 1. O cliente chega pelo **WhatsApp da loja** (saudação gratuita do WhatsApp Business com o link).
 2. Abre a **vitrine da loja** no nosso site, com produtos, preços e estoque vindos do **sistema da loja** (por API, se o sistema permitir; senão planilha ou cadastro manual).
 3. Paga por **Pix ou cartão**, com o dinheiro indo para a conta da loja.
-4. A loja recebe o pedido no **painel em tempo real** e chama um dos **entregadores próprios**, que recebe o aviso por **push** numa tela web.
-5. O entregador conclui a entrega com o **código de entrega** do cliente.
+4. A loja recebe o pedido no **painel em tempo real** e chama um dos **entregadores dela do jeito que já faz hoje** (WhatsApp, telefone), marcando no painel "saiu para entrega".
+5. A loja marca o pedido como **entregue** no painel **(proposta)**: o cliente continua vendo o código de entrega, e a loja pode conferi-lo com o entregador.
 6. O cliente acompanha tudo pela **página do pedido** e por **push**, e pode tirar dúvidas no **chat do site** (IA primeiro, atendente da loja depois).
 
 Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. Isso tira do caminho os pontos mais caros e mais difíceis da v2 (split do frete, despacho por raio, templates pagos) e deixa o MVP bem menor do que a Fase 1 original.
@@ -73,13 +73,16 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - **Configurações** (protótipo em 01/12/2026), tudo por toque, em seções que abrem e fecham: dados da loja (logo, WhatsApp, link da vitrine e texto pronto para a saudação do WhatsApp Business); horário; entrega e retirada (liga/desliga, taxa fixa ou por bairro, entrega grátis acima de um valor); pedido mínimo; pagamentos (Pix, cartão, pagar na loja, parcelamento, quem assume a taxa do cartão); integração (frequência da atualização automática e margem de segurança do estoque); avisos (som, celular, atendimento); conta Jotta (plano, mensalidade e taxa de conveniência, só leitura).
 - Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, **taxa de entrega** (forma e valor definidos pela loja), pausar loja.
 - Tela de integração (nível, última sincronização, erros, "sincronizar agora", upload de planilha).
-- **Entregadores próprios**: cadastrar, ativar/remover, valor combinado (só registro).
+- **Entregadores próprios**: fora do MVP. **(decidido em 01/12/2026: no MVP a loja chama os entregadores dela do jeito que já faz hoje; não há tela nem cadastro de entregador no Jotta)** O painel tem os botões "Saiu para entrega" e "Entregue".
 - **Atendimento**: conversas do chat que a IA passou para humano, com aviso sonoro e push.
 - **Falta produto** (seção 9.2 da v2), com estorno integral.
 - Link da vitrine e texto sugerido para a saudação do WhatsApp Business.
 - **Relatórios** (protótipo em 01/12/2026): período (hoje, 7 dias, 30 dias); vendido, pedidos, ticket médio e cancelados com comparação ao período anterior; gráfico de vendas por hora/dia/semana; mais vendidos; entrega x retirada e formas de pagamento; uso e desconto de cada cupom; extrato das taxas de conveniência (pagas no app, já descontadas, e pagas na loja, que vão para a mensalidade); baixar planilha e enviar resumo por WhatsApp. Só vendas feitas pela Jotta; as do balcão continuam no sistema da loja.
 
-### 3.5 Tela do entregador próprio (PWA)
+### 3.5 Tela do entregador próprio (PWA) — adiada
+
+Fora do MVP. **(decidido em 01/12/2026: no MVP a loja chama os entregadores dela do jeito que já faz hoje; não há tela nem cadastro de entregador no Jotta)** O que segue fica registrado para quando ela voltar.
+
 - Login, disponível/indisponível, aviso de corrida por **push**, aceitar corrida, ver loja e endereço, campo do **código de entrega**, histórico simples.
 - Chamada de corrida **(proposta)**: a loja escolhe um entregador ou "chama todos os próprios"; o primeiro que aceitar leva (garantido no banco).
 - Sem GPS contínuo no MVP **(proposta)**: só o mapa com loja e destino. O rastreio por localização só faz sentido com a rede de entregadores.
@@ -114,7 +117,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 | Fica fora | Por quê | Quando entra |
 |---|---|---|
-| Tela de Entregadores no painel (decidido em 01/12/2026: fica para outro momento) | O cadastro dos entregadores próprios entra depois | A definir |
+| Tela e cadastro de entregadores, tela PWA do entregador, push de corrida e código digitado pelo entregador (M5) | Decidido em 01/12/2026: a loja continua chamando os entregadores do jeito de hoje | A definir |
 | Rede / frota de entregadores Jotta (despacho por raio, GPS, disputa entre autônomos) | Decisão do GG: plano mais caro, não no começo | Plano superior, depois do piloto |
 | Split do frete e retenção até o código de entrega | Só existe com entregador da rede | Junto com a rede |
 | Frete calculado por distância (tabela de frete e limite de distância) | Só faz sentido com a logística da Jotta; no MVP a taxa é da loja | Junto com a rede |
@@ -164,7 +167,7 @@ Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente 
 - Falta produto com estorno.
 - **Pronto quando:** a loja aceita e cancela pedidos de teste, o estorno sai, o cliente recebe os avisos e o pedido chega ao sistema da loja (ou à lista).
 
-### M5. Entregador próprio
+### M5. Entregador próprio — adiado (fora do MVP, decidido em 01/12/2026)
 - Cadastro pela loja, login do entregador, tela PWA, push de corrida, aceite, código de entrega, tentativas limitadas, confirmação manual pela loja com justificativa.
 - **Pronto quando:** um pedido de teste sai da loja e é concluído com o código digitado no celular do entregador.
 
@@ -180,15 +183,15 @@ Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente 
 - **Pronto quando:** o fluxo completo roda de ponta a ponta no ambiente de teste sem ajuda do desenvolvedor.
 
 ### M8. Piloto
-- Implantação na loja piloto: conectar o sistema, escolher produtos, cadastrar entregadores próprios, configurar a saudação do WhatsApp Business, treinar a equipe.
+- Implantação na loja piloto: conectar o sistema, escolher produtos, configurar a saudação do WhatsApp Business, treinar a equipe.
 - Gateway em produção com a conta da loja.
 - Acompanhar as primeiras semanas e ajustar.
-- **Critério de aceite do MVP** (adaptado da v2): um pedido real com entrega, com produto e estoque vindos do sistema da loja, pago por Pix, devolvido ao sistema da loja, entregue por entregador próprio com código, cliente avisado por push e pela página do pedido em todas as etapas, uma dúvida resolvida no chat, e um pedido cancelado por falta de produto com estorno correto.
+- **Critério de aceite do MVP** (adaptado da v2): um pedido real com entrega, com produto e estoque vindos do sistema da loja, pago por Pix, devolvido ao sistema da loja, entregue pelo entregador da loja e marcado como entregue no painel, cliente avisado por push e pela página do pedido em todas as etapas, uma dúvida resolvida no chat, e um pedido cancelado por falta de produto com estorno correto.
 
 ## 6. Ordem de construção e dependências
 
 ```
-M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ──► M3 Vitrine/checkout ──► M4 Painel/push ──► M5 Entregador ──► M7 Ração/pet + acabamento ──► M8 Piloto
+M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ──► M3 Vitrine/checkout ──► M4 Painel/push ──► M7 Ração/pet + acabamento ──► M8 Piloto
                                                                        │
                                                                        └──► M6 Chat IA (pode correr em paralelo a M4/M5)
 ```
@@ -212,7 +215,7 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 | Margem de segurança e sincronização | Definir frequência, limite de estoque velho e margem padrão (decisões 17 e 18) | Durante M2 (com valores provisórios no teste) |
 | Recompra | Só lembrete ou cobrança automática, e com quantos dias de antecedência (decisão 24) | Antes de M7 |
 | Regras do chat | Quando a IA passa para humano, tempo de espera, o que fazer se ninguém responder (decisões novas 1 a 3 do documento de mudança) | Antes de M6 (usamos as propostas até lá) |
-| Canal dos entregadores | Confirmar que o entregador próprio recebe por push e não por WhatsApp (decisão nova 4) | Antes de M5 |
+| Canal dos entregadores | Decidido em 01/12/2026: a loja chama os entregadores do jeito de hoje; sem push de corrida no MVP | — |
 | Procedimento sem código de entrega | Confirmar a regra "loja confirma com justificativa" (decisão 10) | Antes de M5 |
 | Textos legais | Termos de uso, política de privacidade (decisão 12), com advogado | Antes de M8 |
 | Nome e domínio | Nome final e domínio (decisão 13) | Antes de M8 (o teste usa o domínio do Vercel) |
@@ -250,7 +253,7 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 | M2 Catálogo e integração | G | Maior incerteza do plano; depende do sistema da loja piloto |
 | M3 Vitrine e checkout | G | Pagamento e webhooks exigem cuidado |
 | M4 Painel, devolução e push | M | |
-| M5 Entregador próprio | M | Bem menor que o despacho da rede da v2 |
+| M5 Entregador próprio | — | Adiado, fora do MVP |
 | M6 Chat IA + humano | M | |
 | M7 Ração/pet e acabamento | P a M | Inclui revisão de segurança |
 | M8 Piloto | M (calendário) | Pouco código, muito acompanhamento |
