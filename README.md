@@ -25,6 +25,7 @@ Next.js (PWA), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
 | [docs/MUDANCA-ATENDIMENTO-SITE.md](docs/MUDANCA-ATENDIMENTO-SITE.md) | Saída do atendimento automatizado do WhatsApp para chat no site + push. |
 | [docs/PLANO-DESENVOLVIMENTO-MVP.md](docs/PLANO-DESENVOLVIMENTO-MVP.md) | Plano do MVP, marcos M0 a M8. |
 | [docs/DIVISAO-TRABALHO.md](docs/DIVISAO-TRABALHO.md) | Quem faz o quê entre GG e Jonatan em cada marco (proposta). |
+| [docs/CONTRATO-DADOS.md](docs/CONTRATO-DADOS.md) | Formato de loja, produto, pedido, pagamento, cupom e chat que liga as telas e a parte de trás (rascunho, tarefa #4). |
 
 ## Como colaborar
 
