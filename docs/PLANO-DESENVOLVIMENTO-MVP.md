@@ -31,7 +31,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 | 6 | Plano básico: **loja usa os próprios entregadores** | Sem rede de entregadores, sem despacho por raio, sem split do frete. |
 | 7 | **Frota/catálogo de entregadores Jotta** é plano mais caro e **não entra no começo** | Fica para depois do MVP. |
 | 8 | Stack: **Next.js, Supabase, Vercel** | Mantida. |
-| 9 | **Entrega só com Pix ou cartão online**, sem dinheiro | Mantida da v2. |
+| 9 | **Entrega só com Pix ou cartão online**, sem dinheiro | Mantida da v2. Na retirada, o pagamento pode ser combinado com a loja. |
 
 ## 3. Escopo do MVP (o que entra)
 
@@ -56,6 +56,10 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - Pagamento: entrega só Pix/cartão online; retirada também com maquininha no balcão.
 - Confirmação com número do pedido, **código de entrega** e **página de acompanhamento** em tempo real.
 - Pedir permissão de push depois do pagamento, explicando para que serve.
+- **Sacola e checkout** (decidido em 01/12/2026, protótipo: https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X):
+  - **Taxa de conveniência** cobrada do cliente em cada pedido. É a receita da Jotta. Valor inicial R$ 1,99, configurável no admin porque pode mudar. Como o dinheiro do pedido vai para a conta da loja, o gateway precisa separar essa taxa para a Jotta (split) já no MVP.
+  - **Cupom da loja:** cada lojista cria os próprios cupons no painel. O desconto sai do valor da loja.
+  - **Retirada:** o cliente escolhe pagar no app ou combinar o pagamento com a loja. Pagando no app, a loja já deixa o pedido separado para entregar quando o cliente chegar.
 - **Histórico de pedidos do cliente** na vitrine (com "Repetir pedido"), salvo **no armazenamento do navegador do celular**, sem conta. Decidido pelos sócios em 01/12/2026. Limites: vale só naquele aparelho e navegador, some se o cliente limpar os dados, e o Safari do iPhone pode apagar após cerca de 7 dias sem uso (exceto com o atalho na tela de início). Ler o cadastro de clientes da loja fica para depois, com confirmação por código e cuidado com a LGPD.
 
 ### 3.4 Painel da loja
@@ -116,7 +120,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente de teste.
 
 ### M0. Preparação (decisões e contas)
-- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
+- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, **split da taxa de conveniência para a Jotta**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
 - **Investigação do BrPDV**: o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. O contato com a BrPDV é do Jonatan. **Os sócios decidem** o primeiro conector.
 - GG cria o repositório no GitHub e as contas (seção 7).
 - Escolher a loja piloto e, de preferência, uma que use BrPDV.
