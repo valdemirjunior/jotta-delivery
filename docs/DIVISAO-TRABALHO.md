@@ -61,6 +61,6 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 
 ## 5. Para decidir juntos
 
-1. Se a divisão da seção 2 está boa ou se algum marco troca de dono.
+1. Se a divisão da seção 2 está boa ou se alguma parte troca de responsável.
 2. O dia e o horário do encontro semanal.
 3. Se o conector BrPDV do Jotta Atende e o do Delivery serão o mesmo código (seção 7 do plano).
