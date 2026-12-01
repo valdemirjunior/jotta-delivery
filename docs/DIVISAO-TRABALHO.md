@@ -8,9 +8,9 @@
 
 ## 1. A ideia
 
-Cada um fica com um lado do sistema:
+GG e Jonatan são sócios em partes iguais do projeto. A divisão abaixo não é de propriedade: só diz quem é o responsável por desenvolver cada parte. Cada um fica com um lado do sistema:
 
-- **GG: idealizador e dono do produto, e o que as pessoas veem e usam.** Decide as regras do negócio e cuida da vitrine, do checkout, do painel da loja, da tela do entregador, do chat e do piloto na loja.
+- **GG: idealizador, e o que as pessoas veem e usam.** Traz a visão do produto e cuida da vitrine, do checkout, do painel da loja, da tela do entregador, do chat e do piloto na loja.
 - **Jonatan: o que fica por trás e o contato com a BrPDV.** Banco de dados, segurança, integração com o sistema da loja (BrPDV), pagamento, push e revisão de segurança. É ele quem fala com o pessoal da BrPDV.
 
 Os dois lados se encaixam por um **contrato de dados** (seção 3). Combinado o contrato, cada um trabalha na sua parte sem esperar o outro, usando dados de teste quando a parte do outro ainda não estiver pronta.
@@ -52,11 +52,11 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 
 ## 4. Como trabalhar no dia a dia
 
-- **Uma branch por marco e por pessoa.** Exemplos: `m2-catalogo-painel` (GG) e `m2-catalogo-conector` (Jonatan).
+- **Uma branch por marco e por responsável.** Exemplos: `m2-catalogo-painel` (GG) e `m2-catalogo-conector` (Jonatan).
 - **Pull request pequeno e frequente.** O outro revisa antes de entrar na `main`.
-- **Lista de tarefas no GitHub (Issues).** Uma tarefa por item da tabela da seção 2, com o dono marcado.
+- **Lista de tarefas no GitHub (Issues).** Uma tarefa por item da tabela da seção 2, com a etiqueta do responsável (`GG`, `Jonatan` ou `Juntos`) e a etapa como milestone.
 - **Encontro curto por semana** para juntar as partes e testar o fluxo inteiro no ambiente de teste.
-- **Dúvida de regra de negócio vai para o GG.** Ele é o idealizador e dono do produto, e as decisões em aberto continuam na seção 15 da v2.
+- **Regras de negócio são decididas pelos dois.** O GG, como idealizador, traz a proposta, e as decisões em aberto continuam na seção 15 da v2.
 - **Dúvida sobre o BrPDV vai para o Jonatan,** que leva para o pessoal da BrPDV.
 
 ## 5. Para decidir juntos
