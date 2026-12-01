@@ -121,7 +121,7 @@ Cada sincronização também grava uma linha em `inventory_sync_log` (especifica
 | endereco | json | cópia do endereço, só na entrega |
 | observacao | texto | |
 | subtotal_cents | int | soma dos itens |
-| taxa_entrega_cents | int | definida pela loja; 0 na retirada |
+| taxa_entrega_cents | int | definida pelo proprietário da loja (pode ser 0); 0 na retirada; vai inteira para a loja |
 | desconto_cents | int | do cupom |
 | coupon_id | uuid | opcional |
 | taxa_conveniencia_cents | int | da Jotta; copiada da configuração no momento do pedido |
@@ -165,7 +165,7 @@ id, order_id, provider, provider_payment_id, metodo (`pix` · `cartao`), valor_c
   {"destino": "jotta", "conta": "<conta Jotta>",        "cents": 199}
 ]
 ```
-A taxa do cartão sai só da parte da loja (ou entra como acréscimo do cliente). A parte da Jotta chega inteira.
+A taxa de entrega entra inteira na parte da loja: no MVP ela é responsabilidade do proprietário, que define o valor e acerta com os entregadores dele. A Jotta não recebe nem paga nada da entrega. A taxa do cartão sai só da parte da loja (ou entra como acréscimo do cliente). A parte da Jotta chega inteira.
 
 ### 6.2 `refunds`
 payment_id, valor_cents, motivo, status, provider_refund_id.
