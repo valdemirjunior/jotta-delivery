@@ -1,8 +1,8 @@
 # Plano de desenvolvimento do MVP: Jotta Delivery
 
-**Data:** 26/11/2026 · **Dono do produto:** GG
+**Data:** 26/11/2026 · **Sócios:** GG e Jonatan, em partes iguais
 **Base:** ESPECIFICACAO-v2.md e MUDANCA-ATENDIMENTO-SITE.md (pasta Jotta Sistemas no Drive)
-**Situação:** proposta para o GG revisar. Itens marcados **(proposta)** ainda não foram decididos. Nenhum preço, mensalidade ou taxa foi definido neste plano: esses valores continuam nas decisões em aberto (seção 15 da v2).
+**Situação:** proposta para GG e Jonatan revisarem. Itens marcados **(proposta)** ainda não foram decididos. Nenhum preço, mensalidade ou taxa foi definido neste plano: esses valores continuam nas decisões em aberto (seção 15 da v2).
 
 ---
 
@@ -51,7 +51,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ### 3.3 Vitrine e checkout (consumidor)
 - Vitrine `/{slug}`: aberto/fechado pelo horário, pedido mínimo, categorias, **busca por nome**, produto indisponível com "volta em".
-- Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **frete pela tabela de distância** (valores definidos pelo GG).
+- Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **frete pela tabela de distância** (valores definidos pelos sócios).
 - Pagamento: entrega só Pix/cartão online; retirada também com maquininha no balcão.
 - Confirmação com número do pedido, **código de entrega** e **página de acompanhamento** em tempo real.
 - Pedir permissão de push depois do pagamento, explicando para que serve.
@@ -78,13 +78,13 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 ### 3.7 Chat no site
 - Janela de chat na vitrine, sacola e página do pedido.
 - IA com modelo leve (ex.: Claude Haiku) respondendo **só com dados da loja**: catálogo, estoque, horário, frete, status do pedido do próprio cliente.
-- Passagem para humano no painel da loja. Regras de passagem e de espera seguem como **(proposta)** do documento de mudança até o GG decidir.
+- Passagem para humano no painel da loja. Regras de passagem e de espera seguem como **(proposta)** do documento de mudança até os sócios decidirem.
 - Limite de uso por loja e por conversa, para o custo de IA não fugir do controle.
 
 ### 3.8 Módulo ração/pet
 - Bloqueio de `medicamento_veterinario` na vitrine.
 - **Repetir pedido** (botão na confirmação).
-- Lembrete de recompra **por push** **(proposta)**, só com opt-in, se o GG decidir que é só lembrete (decisão 24). Cobrança recorrente automática fica fora do MVP.
+- Lembrete de recompra **por push** **(proposta)**, só com opt-in, se os sócios decidirem que é só lembrete (decisão 24). Cobrança recorrente automática fica fora do MVP.
 - "Entrega pesada" vira só um aviso ao entregador próprio **(proposta)**, já que não há despacho por veículo sem a rede.
 
 ### 3.9 Admin mínimo
@@ -98,7 +98,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 |---|---|---|
 | Rede / frota de entregadores Jotta (despacho por raio, GPS, disputa entre autônomos) | Decisão do GG: plano mais caro, não no começo | Plano superior, depois do piloto |
 | Split do frete e retenção até o código de entrega | Só existe com entregador da rede | Junto com a rede |
-| WhatsApp Cloud API (templates pagos, botão ACEITO) | Custo por mensagem | Se o GG decidir (decisão nova 4 e 5 do documento de mudança) |
+| WhatsApp Cloud API (templates pagos, botão ACEITO) | Custo por mensagem | Se os sócios decidirem (decisão nova 4 e 5 do documento de mudança) |
 | Vendedores, comissão, onboarding com contrato digital, agendamento de implantação | Fase 2 da v2; no piloto a Jotta implanta a loja à mão | Fase 2 |
 | Assinatura recorrente da loja, inadimplência, cancelamento com retenção | Fase 2; no piloto a cobrança pode ser fora do sistema | Fase 2 |
 | Relatórios automáticos no WhatsApp | Custo e Fase 2 | Fase 2, provavelmente por e-mail/push |
@@ -110,11 +110,11 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ## 5. Fases e marcos
 
-Cada marco termina com algo que o GG consegue abrir e testar no ambiente de teste.
+Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente de teste.
 
 ### M0. Preparação (decisões e contas)
-- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **O GG decide.**
-- **Investigação do BrPDV**: o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. **O GG decide** o primeiro conector.
+- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
+- **Investigação do BrPDV**: o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. O contato com a BrPDV é do Jonatan. **Os sócios decidem** o primeiro conector.
 - GG cria o repositório no GitHub e as contas (seção 7).
 - Escolher a loja piloto e, de preferência, uma que use BrPDV.
 - **Pronto quando:** gateway escolhido, conector escolhido, repositório e contas criados, loja piloto confirmada.
@@ -155,7 +155,7 @@ Cada marco termina com algo que o GG consegue abrir e testar no ambiente de test
 
 ### M7. Módulo ração/pet e acabamento
 - Bloqueio de remédio veterinário, repetir pedido, lembrete de recompra por push (se decidido), aviso de entrega pesada.
-- Revisão de segurança (pagamento, webhooks, RLS, credenciais do conector), monitoramento de erros, textos legais provisórios trocados pelos do GG.
+- Revisão de segurança (pagamento, webhooks, RLS, credenciais do conector), monitoramento de erros, textos legais provisórios trocados pelos definitivos.
 - Revisão do protótipo para refletir integração, push e chat.
 - **Pronto quando:** o fluxo completo roda de ponta a ponta no ambiente de teste sem ajuda do desenvolvedor.
 
@@ -179,14 +179,14 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 - M6 depende só da vitrine (M3) e pode correr em paralelo.
 - M8 depende de tudo e da loja piloto pronta para implantar.
 
-## 7. O que depende do GG
+## 7. O que depende dos sócios
 
-| Item | O que o GG precisa fazer ou decidir | Quando bloqueia |
+| Item | O que os sócios precisam fazer ou decidir | Quando bloqueia |
 |---|---|---|
 | Repositório | Criar o repositório no GitHub e dar acesso ao Claude | Antes de M1 |
 | Contas de infraestrutura | Supabase, Vercel, Google Cloud (Geocoding, exige cartão), conta de API de IA (Anthropic), Sentry. Idealmente no nome da empresa | Supabase/Vercel antes de M1; Google antes de M3; IA antes de M6 |
 | Gateway de pagamento | Escolher depois da investigação (decisão 1) e abrir a conta da plataforma | Antes de M3 |
-| BrPDV | Conseguir documentação técnica, contato do fabricante e um ambiente/base de teste | Antes da segunda metade de M2 |
+| BrPDV | Jonatan, que tem o contato com a BrPDV, consegue a documentação técnica, o contato do fabricante e um ambiente/base de teste | Antes da segunda metade de M2 |
 | Loja piloto | Escolher a casa de ração/pet shop (decisão 15), de preferência com BrPDV e entregadores próprios; combinar o teste com o dono | Antes de M8, mas quanto antes melhor para usar dados reais em M2 |
 | Tabela de frete e limite de distância | Definir os valores (decisão 3) | Antes de M3 (dá para testar com valores provisórios) |
 | Margem de segurança e sincronização | Definir frequência, limite de estoque velho e margem padrão (decisões 17 e 18) | Durante M2 (com valores provisórios no teste) |
@@ -215,7 +215,7 @@ Comissão e retenção (7, 8), inadimplência (9), taxa por pedido (11), dinheir
 | **Custo da IA** subir com abuso do chat | Custo variável por loja | Limite por conversa e por loja, modelo leve, respostas só com dados da loja, monitoramento no admin |
 | **IA responder errado** (preço, prazo, promessa) | Problema com cliente | IA só lê dados do sistema, não promete nada fora deles, passa para humano em reclamação/estorno |
 | **Loja piloto não responder o chat** | Cliente sem atendimento | Fallback para o WhatsApp da loja depois do tempo de espera (proposta) |
-| **Escopo crescer** (rede, vendedores, outros segmentos entrando cedo) | MVP atrasa | Seção 4 como lista do que fica fora; qualquer item novo passa pelo GG |
+| **Escopo crescer** (rede, vendedores, outros segmentos entrando cedo) | MVP atrasa | Seção 4 como lista do que fica fora; qualquer item novo passa pelos dois sócios |
 | **Segurança** em pagamento, webhooks, RLS e credenciais do ERP | Prejuízo e vazamento de dados | Revisão por desenvolvedor experiente antes do piloto (seção 16 da v2) |
 | **Divergência com o Jotta Atende** (outro público, outra stack proposta) | Trabalho duplicado | Alinhar com o Jonatan o conector BrPDV e o que é compartilhado |
 
@@ -225,7 +225,7 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 
 | Marco | Tamanho | Observação |
 |---|---|---|
-| M0 Preparação | P (dev) | O tempo depende mais das respostas do GG, do BrPDV e do gateway do que de código |
+| M0 Preparação | P (dev) | O tempo depende mais das respostas dos sócios, do BrPDV e do gateway do que de código |
 | M1 Fundação | M | RLS e papéis bem feitos poupam retrabalho |
 | M2 Catálogo e integração | G | Maior incerteza do plano; depende do BrPDV |
 | M3 Vitrine e checkout | G | Pagamento e webhooks exigem cuidado |
@@ -239,6 +239,6 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 
 ## 10. Próximos passos
 
-1. GG revisa este plano e responde os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
-2. Em paralelo: fazer as duas investigações do M0 (gateway e BrPDV) e entregar cada uma como recomendação para o GG decidir.
+1. GG e Jonatan revisam este plano e responde os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
+2. Em paralelo: fazer as duas investigações do M0 (gateway e BrPDV) e entregar cada uma como recomendação para os sócios decidirem.
 3. Assim que houver repositório: começar o M1.
