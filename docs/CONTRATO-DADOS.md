@@ -1,6 +1,6 @@
 # Contrato de dados (rascunho)
 
-**Data:** 01/12/2026 · **Tarefa:** #4 · **Situação:** rascunho para GG e Jonatan revisarem juntos. Depois de aprovado, só muda por pull request revisado pelos dois.
+**Data:** 01/12/2026 · **Tarefa:** #4 · **Situação:** aprovado no encontro de 01/12/2026 (seção 11). Depois de aprovado, só muda por pull request revisado pelos dois.
 
 **Base:** [ESPECIFICACAO-v2.md](ESPECIFICACAO-v2.md) (seções 4.4, 5 e 6.4), [PLANO-DESENVOLVIMENTO-MVP.md](PLANO-DESENVOLVIMENTO-MVP.md) e as decisões de 01/12/2026. Protótipo das telas: https://claude.ai/artifact/EFjfAFg8xCtsVqqrNnBX9X
 
@@ -265,10 +265,10 @@ Uma loja de exemplo, a mesma do protótipo, para os dois usarem:
 
 O Jonatan transforma isso em um arquivo de dados iniciais (seed) do banco.
 
-## 11. Para decidir no encontro
+## 11. Decisões do encontro (01/12/2026)
 
-1. Os nomes dos campos e das etapas estão bons, ou preferem tudo em inglês no código?
-2. A conta da Jotta no gateway: qual empresa e em nome de quem?
-3. O cliente sem conta: guardar só nome e telefone no pedido, ou já criar a tabela `customers` da v2?
-4. Os conectores do Jotta Atende e os do Delivery serão o mesmo código? Se sim, onde eles moram?
-5. Quem gera o arquivo de dados de teste e quando ele fica pronto para o GG começar a vitrine.
+1. **Nomes no código em português**, sem acento, como neste documento, em todo o banco e no contrato. Palavras do próprio Next.js e do Supabase continuam em inglês.
+2. **Gateway: Asaas.** O Jonatan confirma na tarefa #3 que o Asaas atende às duas exigências: a taxa de conveniência chega inteira para a Jotta e a taxa do cartão sai só da parte da loja. **Em aberto:** em nome de quem fica a conta da Jotta (o ideal é o CNPJ da empresa; confirmar com o contador).
+3. **Cliente: só nome e telefone dentro de cada pedido** (`orders.cliente_nome`, `orders.cliente_telefone`). A ficha de cliente separada (`customers`) fica para quando vierem o lembrete de recompra ou o login.
+4. **Conectores:** construídos no próprio jotta-delivery, numa pasta separada e seguindo a interface `InventoryConnector`, para o Jotta Atende poder reaproveitar depois. Onde ficam no futuro se decide quando o Jotta Atende precisar; não trava o MVP.
+5. **Dados de teste:** o Jonatan monta o arquivo de dados iniciais (seed) com a loja da seção 10, junto com a base do projeto (tarefa #6). Base e dados de teste ficam prontos juntos, e isso libera o GG para começar a vitrine (tarefa #9).

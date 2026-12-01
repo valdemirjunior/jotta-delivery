@@ -140,7 +140,7 @@ Fora do MVP. **(decidido em 01/12/2026: no MVP a loja chama os entregadores dela
 Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente de teste.
 
 ### M0. Preparação (decisões e contas)
-- **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, **split da taxa de conveniência para a Jotta**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
+- **Investigação do gateway** (simplificada): sem rede, **decidido em 01/12/2026: Asaas** (falta só confirmar os requisitos abaixo); o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, **split da taxa de conveniência para a Jotta**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
 - **Investigação do sistema da loja piloto**: qual sistema ela usa e o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. **Os sócios decidem** o primeiro conector.
 - GG cria o repositório no GitHub e as contas (seção 7).
 - Escolher a loja piloto, de preferência com um sistema que permita integração.
