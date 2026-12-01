@@ -60,6 +60,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
   - **Taxa de conveniência** cobrada do cliente em cada pedido. É a receita da Jotta. Valor inicial R$ 1,99, configurável no admin porque pode mudar. Como o dinheiro do pedido vai para a conta da loja, o gateway precisa separar essa taxa para a Jotta (split) já no MVP.
   - **Cupom da loja:** cada lojista cria os próprios cupons no painel. O desconto sai do valor da loja.
   - **Retirada:** o cliente escolhe pagar no app ou combinar o pagamento com a loja. Pagando no app, a loja já deixa o pedido separado para entregar quando o cliente chegar.
+  - **Pago na loja:** o lojista fecha o pedido no painel do Jotta quando o cliente paga. Isso gera a cobrança da taxa de conveniência para a loja, que se acumula e é paga junto com a mensalidade. No MVP basta o registro e o extrato dessas taxas por loja; a cobrança automática junto com a mensalidade entra com a assinatura recorrente (Fase 2).
 - **Histórico de pedidos do cliente** na vitrine (com "Repetir pedido"), salvo **no armazenamento do navegador do celular**, sem conta. Decidido pelos sócios em 01/12/2026. Limites: vale só naquele aparelho e navegador, some se o cliente limpar os dados, e o Safari do iPhone pode apagar após cerca de 7 dias sem uso (exceto com o atalho na tela de início). Ler o cadastro de clientes da loja fica para depois, com confirmação por código e cuidado com a LGPD.
 
 ### 3.4 Painel da loja
