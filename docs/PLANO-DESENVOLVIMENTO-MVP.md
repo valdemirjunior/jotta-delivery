@@ -51,6 +51,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 
 ### 3.3 Vitrine e checkout (consumidor)
 - Vitrine `/{slug}`: aberto/fechado pelo horário, pedido mínimo, categorias, **busca por nome**, produto indisponível com "volta em".
+- **Menu lateral de categorias** (decidido em 01/12/2026): categorias vêm do sistema de cada loja, agrupadas por bicho quando fizer sentido (Cães, Gatos, Mais categorias), com "Outras categorias" para o resto e "Ver tudo". Remédio veterinário não aparece (só "Saúde e higiene" de venda livre). Banho e tosa é serviço: item "Agendar banho e tosa" que abre o WhatsApp da loja. No fim do menu: Meus pedidos, Falar no WhatsApp, horário e endereço.
 - Sacola com revalidação de estoque, entrega ou retirada, endereço geocodificado, **taxa de entrega definida pela própria loja** (forma e valor são decisão da loja, já que ela combina com os entregadores dela).
 - Pagamento: entrega só Pix/cartão online; retirada também com maquininha no balcão.
 - Confirmação com número do pedido, **código de entrega** e **página de acompanhamento** em tempo real.
