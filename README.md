@@ -25,6 +25,16 @@ Next.js (PWA), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
 | [docs/MUDANCA-ATENDIMENTO-SITE.md](docs/MUDANCA-ATENDIMENTO-SITE.md) | Saída do atendimento automatizado do WhatsApp para chat no site + push. |
 | [docs/PLANO-DESENVOLVIMENTO-MVP.md](docs/PLANO-DESENVOLVIMENTO-MVP.md) | Plano do MVP, marcos M0 a M8. |
 
+## Como colaborar
+
+O repositório é compartilhado entre GG e Jonatan, e cada um trabalha em uma etapa do plano (M0 a M8).
+
+- A branch `main` guarda a versão que está valendo.
+- Cada etapa ganha a sua branch, com o código da etapa no nome. Exemplos: `m1-fundacao`, `m2-catalogo`.
+- Quando a etapa (ou um pedaço dela) estiver pronta, abra um pull request para a `main` e peça para o outro revisar.
+- Antes de abrir o pull request, traga as novidades da `main` para a sua branch para resolver conflitos cedo.
+- Mudanças na especificação ou no plano entram em `docs/` pelo mesmo caminho, via pull request.
+
 ## Status
 
 Repositório inicial, só com documentação. O código do app começa na etapa M1 do plano.
