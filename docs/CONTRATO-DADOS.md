@@ -135,6 +135,8 @@ Cada sincronização também grava uma linha em `inventory_sync_log` (especifica
 | entregador_nome | texto | opcional; anotado pela loja ao marcar "saiu para entrega" (sem cadastro de entregador no MVP) |
 | motivo_cancelamento | texto | ex.: `falta_produto`, `recusado_pela_loja` |
 | fechado_por | enum | só pedido pago na loja: `loja` · `cliente` · nulo (sem confirmação = sem cobrança) |
+| entregue_confirmado_por | enum | entrega: `loja_codigo` (loja digitou o código) · `cliente` ("Recebi meu pedido") · nulo enquanto em aberto |
+| codigo_tentativas | int | tentativas erradas da loja ao digitar o código; bloqueia depois de 5 **(proposta)** |
 | avaliacao | int | 1 a 5, interna |
 | external_order_id, external_sync_status | texto | pedido no sistema da loja |
 | criado_em, concluido_em | timestamptz | |
@@ -149,7 +151,9 @@ Retirada: recebido → em_separacao → pronto_para_retirar → retirado
 Antes de sair/retirar, qualquer etapa → cancelado
 ```
 - Pedido Pix ou cartão só vira `recebido` depois do pagamento confirmado pelo gateway. Pedido `na_loja` vira `recebido` na hora.
-- `em_separacao → saiu_para_entrega` e `saiu_para_entrega → entregue`: a loja marca no painel. No MVP não há tela de entregador: a loja chama os entregadores dela do jeito de hoje. **(proposta)** O cliente continua vendo o código de entrega, e a loja pode conferi-lo com o entregador antes de marcar "entregue".
+- `em_separacao → saiu_para_entrega`: a loja usa "Mandar para o entregador" (mensagem pronta no WhatsApp da loja, **sem o código**) ou marca direto. No MVP não há tela de entregador.
+- `saiu_para_entrega → entregue`: **(a)** a loja digita o código que o cliente informou ao entregador e o entregador repassou (tentativas limitadas), ou **(b)** o próprio cliente toca em "Recebi meu pedido" na vitrine. O que vier primeiro, gravado em `entregue_confirmado_por`.
+- Pedido em `saiu_para_entrega` sem confirmação aparece para o cliente como **"pedido em aberto"** na vitrine (pelo histórico do navegador) e **não bloqueia** um pedido novo.
 - `pronto_para_retirar → retirado`: a loja confirma no balcão (com o código) ou, no pago na loja, pelo botão "Fechar pedido".
 - Cada mudança grava uma linha em `order_events` (quem, quando, de qual etapa para qual).
 

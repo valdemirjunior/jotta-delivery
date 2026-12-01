@@ -14,7 +14,7 @@ O MVP é o menor sistema que permite **uma casa de ração / pet shop piloto** v
 2. Abre a **vitrine da loja** no nosso site, com produtos, preços e estoque vindos do **sistema da loja** (por API, se o sistema permitir; senão planilha ou cadastro manual).
 3. Paga por **Pix ou cartão**, com o dinheiro indo para a conta da loja.
 4. A loja recebe o pedido no **painel em tempo real** e chama um dos **entregadores dela do jeito que já faz hoje** (WhatsApp, telefone), marcando no painel "saiu para entrega".
-5. A loja marca o pedido como **entregue** no painel **(proposta)**: o cliente continua vendo o código de entrega, e a loja pode conferi-lo com o entregador.
+5. Na entrega, o cliente informa o **código de entrega** ao entregador, que repassa à loja; a loja digita o código no painel e o pedido é concluído. Se ninguém digitar, o próprio cliente pode finalizar o pedido na vitrine.
 6. O cliente acompanha tudo pela **página do pedido** e por **push**, e pode tirar dúvidas no **chat do site** (IA primeiro, atendente da loja depois).
 
 Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. Isso tira do caminho os pontos mais caros e mais difíceis da v2 (split do frete, despacho por raio, templates pagos) e deixa o MVP bem menor do que a Fase 1 original.
@@ -73,7 +73,11 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - **Configurações** (protótipo em 01/12/2026), tudo por toque, em seções que abrem e fecham: dados da loja (logo, WhatsApp, link da vitrine e texto pronto para a saudação do WhatsApp Business); horário; entrega e retirada (liga/desliga, taxa fixa ou por bairro, entrega grátis acima de um valor); pedido mínimo; pagamentos (Pix, cartão, pagar na loja, parcelamento, quem assume a taxa do cartão); integração (frequência da atualização automática e margem de segurança do estoque); avisos (som, celular, atendimento); conta Jotta (plano, mensalidade e taxa de conveniência, só leitura).
 - Produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo, endereço, **taxa de entrega** (forma e valor definidos pela loja), pausar loja.
 - Tela de integração (nível, última sincronização, erros, "sincronizar agora", upload de planilha).
-- **Entregadores próprios**: fora do MVP. **(decidido em 01/12/2026: no MVP a loja chama os entregadores dela do jeito que já faz hoje; não há tela nem cadastro de entregador no Jotta)** O painel tem os botões "Saiu para entrega" e "Entregue".
+- **Entregadores próprios**: fora do MVP. **(decidido em 01/12/2026: no MVP a loja chama os entregadores dela do jeito que já faz hoje; não há tela nem cadastro de entregador no Jotta)**
+Entrega sem tela de entregador (decidido em 01/12/2026):
+  1. No painel, o botão **"Mandar para o entregador"** abre o WhatsApp da loja com uma mensagem pronta (número do pedido, itens, endereço, observação e valor a receber, se houver). A loja escolhe o entregador e envia, e o pedido vai para "saiu para entrega". **A mensagem nunca leva o código de entrega.**
+  2. Na entrega, o **cliente informa o código ao entregador**, que repassa à loja (WhatsApp ou telefone). A loja digita o código no painel e o pedido fica **entregue**. O código não impede o entregador de entregar; ele serve para a loja fechar o pedido no sistema.
+  3. Se o código não for digitado, quando o cliente voltar à vitrine aparece o aviso **"Você tem um pedido em aberto"**, com o botão **"Recebi meu pedido"** para ele mesmo finalizar. O pedido em aberto **não impede** o cliente de fazer um novo pedido.
 - **Atendimento**: conversas do chat que a IA passou para humano, com aviso sonoro e push.
 - **Falta produto** (seção 9.2 da v2), com estorno integral.
 - Link da vitrine e texto sugerido para a saudação do WhatsApp Business.
