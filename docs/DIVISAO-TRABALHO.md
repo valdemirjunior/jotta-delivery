@@ -10,8 +10,8 @@
 
 Cada um fica com um lado do sistema:
 
-- **GG: o que as pessoas veem e usam.** Vitrine, checkout, painel da loja, tela do entregador, chat e o piloto na loja.
-- **Jonatan: o que fica por trás.** Banco de dados, segurança, integração com o sistema da loja (BrPDV), pagamento, push e revisão de segurança.
+- **GG: idealizador e dono do produto, e o que as pessoas veem e usam.** Decide as regras do negócio e cuida da vitrine, do checkout, do painel da loja, da tela do entregador, do chat e do piloto na loja.
+- **Jonatan: o que fica por trás e o contato com a BrPDV.** Banco de dados, segurança, integração com o sistema da loja (BrPDV), pagamento, push e revisão de segurança. É ele quem fala com o pessoal da BrPDV.
 
 Os dois lados se encaixam por um **contrato de dados** (seção 3). Combinado o contrato, cada um trabalha na sua parte sem esperar o outro, usando dados de teste quando a parte do outro ainda não estiver pronta.
 
@@ -21,7 +21,7 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 
 | Marco | GG | Jonatan |
 |---|---|---|
-| **M0 Preparação** | Decisões (gateway, primeiro conector, loja piloto), contas (Supabase, Vercel) e contato com a BrPDV | Investigação técnica do BrPDV (API, exportação, ambiente de teste) e comparação dos gateways |
+| **M0 Preparação** | Decisões (gateway, primeiro conector, loja piloto) e contas (Supabase, Vercel) | Contato com a BrPDV: documentação, acesso técnico e ambiente de teste. Investigação técnica do BrPDV e comparação dos gateways |
 | **Contrato de dados** | **Os dois juntos, antes do M1** (seção 3) | |
 | **M1 Fundação** | Admin mínimo: tela para criar loja | Projeto base, deploy, banco, migrações, login, papéis, RLS, segmentos |
 | **M2 Catálogo e integração** | Cadastro manual de produtos e tela de integração no painel | `InventoryConnector`: conector BrPDV ou planilha, sincronização, margem de segurança, log |
@@ -30,11 +30,11 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 | **M5 Entregador** | Tela PWA do entregador, aceite, código de entrega | Regra "primeiro que aceitar leva" no banco, tentativas limitadas do código |
 | **M6 Chat IA** | Janela de chat, tela de atendimento no painel | `ChatProvider`: IA com dados da loja, limites de custo, registro das conversas |
 | **M7 Ração/pet e acabamento** | Repetir pedido, lembrete de recompra, bloqueio de remédio, textos legais | Revisão de segurança (pagamento, webhooks, RLS, credenciais), monitoramento de erros |
-| **M8 Piloto** | Implantação na loja, saudação do WhatsApp Business, treino da equipe | Gateway em produção, conexão com o sistema da loja, acompanhar erros |
+| **M8 Piloto** | Implantação na loja, saudação do WhatsApp Business, treino da equipe | Gateway em produção, conexão com o sistema da loja junto com a BrPDV, acompanhar erros |
 
 ### Por que essa divisão
 
-- **Conector BrPDV com o Jonatan:** ele já planeja um conector BrPDV para o Jotta Atende. Assim o mesmo código pode servir aos dois produtos, como pede a seção 7 do plano.
+- **Conector BrPDV com o Jonatan:** é ele quem tem contato com o pessoal da BrPDV, então consegue a documentação e tira as dúvidas técnicas direto com eles. Ele também já planeja um conector BrPDV para o Jotta Atende, e o mesmo código pode servir aos dois produtos, como pede a seção 7 do plano.
 - **Segurança e pagamento num lado só:** RLS, webhooks e credenciais ficam com quem cuida da base, para não haver dois jeitos de fazer a mesma coisa.
 - **GG perto da loja:** as telas são o que o GG mostra na venda e no piloto, e ele recebe o retorno do lojista primeiro.
 
@@ -56,7 +56,8 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 - **Pull request pequeno e frequente.** O outro revisa antes de entrar na `main`.
 - **Lista de tarefas no GitHub (Issues).** Uma tarefa por item da tabela da seção 2, com o dono marcado.
 - **Encontro curto por semana** para juntar as partes e testar o fluxo inteiro no ambiente de teste.
-- **Dúvida de regra de negócio vai para o GG.** Ele é o dono do produto, e as decisões em aberto continuam na seção 15 da v2.
+- **Dúvida de regra de negócio vai para o GG.** Ele é o idealizador e dono do produto, e as decisões em aberto continuam na seção 15 da v2.
+- **Dúvida sobre o BrPDV vai para o Jonatan,** que leva para o pessoal da BrPDV.
 
 ## 5. Para decidir juntos
 
