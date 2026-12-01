@@ -11,7 +11,7 @@
 O MVP é o menor sistema que permite **uma casa de ração / pet shop piloto** vender por delivery com **custo de operação perto de zero** para a loja e para a Jotta:
 
 1. O cliente chega pelo **WhatsApp da loja** (saudação gratuita do WhatsApp Business com o link).
-2. Abre a **vitrine da loja** no nosso site, com produtos, preços e estoque vindos do **sistema da loja** (BrPDV como provável primeiro conector, ou planilha, ou cadastro manual).
+2. Abre a **vitrine da loja** no nosso site, com produtos, preços e estoque vindos do **sistema da loja** (por API, se o sistema permitir; senão planilha ou cadastro manual).
 3. Paga por **Pix ou cartão**, com o dinheiro indo para a conta da loja.
 4. A loja recebe o pedido no **painel em tempo real** e chama um dos **entregadores próprios**, que recebe o aviso por **push** numa tela web.
 5. O entregador conclui a entrega com o **código de entrega** do cliente.
@@ -24,7 +24,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 | # | Decisão | Efeito no plano |
 |---|---|---|
 | 1 | Produto **exclusivamente delivery**, não é gestão de loja | Nada de estoque, caixa ou fiscal no Jotta. Só leitura do sistema da loja e devolução do pedido. |
-| 2 | Integração em **3 níveis**: API, planilha exportada, cadastro manual mínimo | O MVP entrega o manual e o primeiro conector (BrPDV ou planilha). |
+| 2 | Integração em **3 níveis**: API, planilha exportada, cadastro manual mínimo | O MVP entrega o manual e o primeiro conector (o sistema da loja piloto ou planilha). O Jotta não depende de um sistema específico: integra com qualquer um que permita; se não permitir, os sócios buscam outra saída. |
 | 3 | **Sistema único** com perfil de segmento | A estrutura de segmentos e ganchos nasce na fundação, mesmo com só um segmento ligado. |
 | 4 | **Piloto em casa de ração / pet shop** | Só o módulo ração/pet entra no MVP. |
 | 5 | **Custo baixo** para ganhar carteira grande | Atendimento fora do WhatsApp pago; avisos por push; planos gratuitos de infraestrutura enquanto der. |
@@ -45,7 +45,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 ### 3.2 Integração com o sistema da loja
 - **Nível manual**: cadastro simples de produto, preço e disponível/esgotado.
 - **Primeiro conector** (definido na investigação da seção 5, etapa M0):
-  - se o BrPDV tiver API: conector de API (ler produtos/estoque, enviar pedido, cancelar pedido);
+  - se o sistema da loja piloto tiver API: conector de API (ler produtos/estoque, enviar pedido, cancelar pedido);
   - se não tiver: **nível arquivo** com upload de planilha/CSV no painel e mapeamento de colunas, e o pedido devolvido como lista para a loja lançar no PDV.
 - Escolha do que aparece no delivery, complemento de foto/descrição/ordem, margem de segurança de estoque, alerta de estoque velho, registro em `inventory_sync_log`.
 
@@ -134,9 +134,9 @@ Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente 
 
 ### M0. Preparação (decisões e contas)
 - **Investigação do gateway** (simplificada): sem rede, o requisito do MVP é Pix + cartão com o dinheiro **na conta da loja**, **split da taxa de conveniência para a Jotta**, estorno total e webhook. Comparar Mercado Pago, Asaas e Pagar.me em: conta própria da loja ou subconta, facilidade de a loja abrir conta, estorno, e se dá para crescer depois para split (vendedor, frete da rede) e assinatura. Entregar recomendação com prós, contras e taxas. **Os sócios decidem.**
-- **Investigação do BrPDV**: o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. O contato com a BrPDV é do Jonatan. **Os sócios decidem** o primeiro conector.
+- **Investigação do sistema da loja piloto**: qual sistema ela usa e o que ele permite (API na nuvem, banco local, exportação de planilha, webhooks), quem fornece documentação e acesso de teste. **Os sócios decidem** o primeiro conector.
 - GG cria o repositório no GitHub e as contas (seção 7).
-- Escolher a loja piloto e, de preferência, uma que use BrPDV.
+- Escolher a loja piloto, de preferência com um sistema que permita integração.
 - **Pronto quando:** gateway escolhido, conector escolhido, repositório e contas criados, loja piloto confirmada.
 
 ### M1. Fundação
@@ -147,7 +147,7 @@ Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente 
 
 ### M2. Catálogo e integração
 - Nível manual completo.
-- Primeiro conector (API BrPDV ou planilha), sincronização, mapeamento, margem de segurança, estoque velho, log.
+- Primeiro conector (API do sistema da loja piloto ou planilha), sincronização, mapeamento, margem de segurança, estoque velho, log.
 - Produtos no delivery e disponibilidade manual no painel.
 - **Pronto quando:** os produtos reais da loja piloto (ou de uma cópia da base dela) aparecem no painel com preço e estoque certos.
 
@@ -162,7 +162,7 @@ Cada marco termina com algo que os sócios conseguem abrir e testar no ambiente 
 - Devolução do pedido ao sistema da loja (API ou lista para lançar) e do cancelamento.
 - Push para o consumidor e para a loja; página do pedido como alternativa.
 - Falta produto com estorno.
-- **Pronto quando:** a loja aceita e cancela pedidos de teste, o estorno sai, o cliente recebe os avisos e o pedido chega ao BrPDV (ou à lista).
+- **Pronto quando:** a loja aceita e cancela pedidos de teste, o estorno sai, o cliente recebe os avisos e o pedido chega ao sistema da loja (ou à lista).
 
 ### M5. Entregador próprio
 - Cadastro pela loja, login do entregador, tela PWA, push de corrida, aceite, código de entrega, tentativas limitadas, confirmação manual pela loja com justificativa.
@@ -206,8 +206,8 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 | Repositório | Criar o repositório no GitHub e dar acesso ao Claude | Antes de M1 |
 | Contas de infraestrutura | Supabase, Vercel, Google Cloud (Geocoding, exige cartão), conta de API de IA (Anthropic), Sentry. Idealmente no nome da empresa | Supabase/Vercel antes de M1; Google antes de M3; IA antes de M6 |
 | Gateway de pagamento | Escolher depois da investigação (decisão 1) e abrir a conta da plataforma | Antes de M3 |
-| BrPDV | Jonatan, que tem o contato com a BrPDV, consegue a documentação técnica, o contato do fabricante e um ambiente/base de teste | Antes da segunda metade de M2 |
-| Loja piloto | Escolher a casa de ração/pet shop (decisão 15), de preferência com BrPDV e entregadores próprios; combinar o teste com o dono | Antes de M8, mas quanto antes melhor para usar dados reais em M2 |
+| Sistema da loja piloto | Descobrir qual sistema a loja usa e conseguir documentação técnica, contato do fabricante e um ambiente/base de teste (Jonatan) | Antes da segunda metade de M2 |
+| Loja piloto | Escolher a casa de ração/pet shop (decisão 15), de preferência com um sistema integrável e entregadores próprios; combinar o teste com o dono | Antes de M8, mas quanto antes melhor para usar dados reais em M2 |
 | Taxa de entrega | Decidido: no MVP a taxa é da loja, que define forma e valor. A tabela de frete por distância (decisão 3) só entra com a logística da Jotta | Não bloqueia o MVP |
 | Margem de segurança e sincronização | Definir frequência, limite de estoque velho e margem padrão (decisões 17 e 18) | Durante M2 (com valores provisórios no teste) |
 | Recompra | Só lembrete ou cobrança automática, e com quantos dias de antecedência (decisão 24) | Antes de M7 |
@@ -217,7 +217,7 @@ M0 Preparação ──► M1 Fundação ──► M2 Catálogo/integração ─�
 | Textos legais | Termos de uso, política de privacidade (decisão 12), com advogado | Antes de M8 |
 | Nome e domínio | Nome final e domínio (decisão 13) | Antes de M8 (o teste usa o domínio do Vercel) |
 | Cobrança da loja piloto | Como a loja piloto paga durante o teste (fora do sistema, gratuito etc.); valores continuam em aberto (decisões 6 e 19) | Antes de M8 |
-| Jotta Atende | Dizer se o conector BrPDV do Jotta Atende (planejado pelo Jonatan) e o do Delivery devem ser o mesmo código | Antes de M2, para não fazer duas vezes |
+| Jotta Atende | Dizer se os conectores do Jotta Atende (planejado pelo Jonatan) e os do Delivery devem ser o mesmo código | Antes de M2, para não fazer duas vezes |
 
 ### Decisões da seção 15 que podem esperar o MVP
 Comissão e retenção (7, 8), inadimplência (9), taxa por pedido (11), dinheiro na entrega (14), loja com dois segmentos (20), farmácia (21, 22), bebidas (23), mercado (27, 28), padaria (29), raio e tempo de aceite da rede (4, 5), frete retido até o código (2), tabela de frete por segmento (26).
@@ -228,7 +228,7 @@ Comissão e retenção (7, 8), inadimplência (9), taxa por pedido (11), dinheir
 |---|---|---|
 | **Push no iPhone**: só funciona se o cliente **adicionar o site à tela de início** (iOS 16.4 ou mais novo). A maioria dos clientes não vai fazer isso | Cliente de iPhone fica sem aviso | A página do pedido é a fonte principal; pedir push só com explicação; avaliar depois um único aviso pago (SMS/WhatsApp) só para o código de entrega |
 | **Push no entregador** pode atrasar ou não chegar (celular em economia de bateria, app fechado) | Corrida demora a ser aceita | Pedir ao entregador para instalar o PWA; a loja vê se ninguém aceitou e liga para ele; som e alerta no painel |
-| **BrPDV sem API** ou com acesso difícil | Atraso em M2 ou conector só por planilha | Investigar no M0; ter o nível arquivo e o manual como plano B; usar a relação de revenda para pedir acesso técnico |
+| **Sistema da loja sem API** ou com acesso difícil | Atraso em M2 ou conector só por planilha | Investigar no M0; ter o nível arquivo e o manual como plano B; se nada servir, os sócios buscam outra saída |
 | **Estoque desatualizado** (vendeu no balcão e ainda aparece no site) | Cancelamentos e cliente insatisfeito | Margem de segurança, revalidação no checkout, alerta de estoque velho, "falta produto" rápido |
 | **Gateway** não deixar o dinheiro cair direto na loja de forma simples, ou exigir que a loja abra conta própria | Atrito na implantação | Critério principal da investigação; testar a abertura de conta com a loja piloto |
 | **Plano gratuito do Vercel (Hobby) não permite uso comercial**, e o projeto gratuito do Supabase é pausado após dias sem uso e tem limites de banco | Piloto real fora dos termos ou fora do ar | Usar os planos gratuitos no desenvolvimento e prever planos pagos antes do piloto real (valores a levantar pelos sócios) |
@@ -237,7 +237,7 @@ Comissão e retenção (7, 8), inadimplência (9), taxa por pedido (11), dinheir
 | **Loja piloto não responder o chat** | Cliente sem atendimento | Fallback para o WhatsApp da loja depois do tempo de espera (proposta) |
 | **Escopo crescer** (rede, vendedores, outros segmentos entrando cedo) | MVP atrasa | Seção 4 como lista do que fica fora; qualquer item novo passa pelos dois sócios |
 | **Segurança** em pagamento, webhooks, RLS e credenciais do ERP | Prejuízo e vazamento de dados | Revisão por desenvolvedor experiente antes do piloto (seção 16 da v2) |
-| **Divergência com o Jotta Atende** (outro público, outra stack proposta) | Trabalho duplicado | Alinhar com o Jonatan o conector BrPDV e o que é compartilhado |
+| **Divergência com o Jotta Atende** (outro público, outra stack proposta) | Trabalho duplicado | Alinhar com o Jonatan os conectores e o que é compartilhado |
 
 ## 9. Estimativa de esforço (qualitativa)
 
@@ -245,9 +245,9 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 
 | Marco | Tamanho | Observação |
 |---|---|---|
-| M0 Preparação | P (dev) | O tempo depende mais das respostas dos sócios, do BrPDV e do gateway do que de código |
+| M0 Preparação | P (dev) | O tempo depende mais das respostas dos sócios, do sistema da loja piloto e do gateway do que de código |
 | M1 Fundação | M | RLS e papéis bem feitos poupam retrabalho |
-| M2 Catálogo e integração | G | Maior incerteza do plano; depende do BrPDV |
+| M2 Catálogo e integração | G | Maior incerteza do plano; depende do sistema da loja piloto |
 | M3 Vitrine e checkout | G | Pagamento e webhooks exigem cuidado |
 | M4 Painel, devolução e push | M | |
 | M5 Entregador próprio | M | Bem menor que o despacho da rede da v2 |
@@ -255,10 +255,10 @@ Tamanhos relativos: **P** = pequeno, **M** = médio, **G** = grande, **GG** = o 
 | M7 Ração/pet e acabamento | P a M | Inclui revisão de segurança |
 | M8 Piloto | M (calendário) | Pouco código, muito acompanhamento |
 
-**Ordem de grandeza (muito aproximada):** para uma pessoa desenvolvendo em tempo integral com apoio do Claude Code, algo como **3 meses** até o piloto, se o BrPDV e o gateway não travarem. A margem de erro é grande e o maior fator é a integração com o BrPDV. Comparado com a Fase 1 da v2, o MVP ficou menor porque saíram a rede de entregadores, o split do frete e os templates de WhatsApp.
+**Ordem de grandeza (muito aproximada):** para uma pessoa desenvolvendo em tempo integral com apoio do Claude Code, algo como **3 meses** até o piloto, se o sistema da loja e o gateway não travarem. A margem de erro é grande e o maior fator é a integração com o sistema da loja piloto. Comparado com a Fase 1 da v2, o MVP ficou menor porque saíram a rede de entregadores, o split do frete e os templates de WhatsApp.
 
 ## 10. Próximos passos
 
-1. GG e Jonatan revisam este plano e respondem os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do BrPDV.
-2. Em paralelo: fazer as duas investigações do M0 (gateway e BrPDV) e entregar cada uma como recomendação para os sócios decidirem.
+1. GG e Jonatan revisam este plano e respondem os itens da seção 7 que bloqueiam o começo: repositório, contas de Supabase/Vercel, loja piloto e contato técnico do sistema que ela usa.
+2. Em paralelo: fazer as duas investigações do M0 (gateway e sistema da loja piloto) e entregar cada uma como recomendação para os sócios decidirem.
 3. Assim que houver repositório: começar o M1.

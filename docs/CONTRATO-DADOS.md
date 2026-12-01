@@ -24,7 +24,7 @@ Aqui entra só o que o **MVP** usa. Tabelas de fases futuras (rede de entregador
 | Dinheiro sempre em **centavos**, número inteiro, campo terminado em `_cents` | R$ 189,90 → `18990` |
 | Datas com fuso (`timestamptz`), gravadas em UTC, mostradas no horário de Brasília | `2026-12-01T16:38:00Z` |
 | Identificadores internos em **UUID** | `id` |
-| Identificador no sistema da loja em `external_id` (texto) | código do produto no BrPDV |
+| Identificador no sistema da loja em `external_id` (texto) | código do produto no sistema da loja |
 | Nomes de campos em português, sem acento, `snake_case` | `taxa_entrega_cents` |
 | Valores fixos (enum) em minúsculas, sem acento | `pix`, `cartao`, `na_loja` |
 | Toda tabela de loja tem `store_id`, e o acesso é limitado pela loja (RLS) | |
@@ -64,7 +64,7 @@ Aqui entra só o que o **MVP** usa. Tabelas de fases futuras (rede de entregador
 | aviso_som, aviso_push, aviso_atendimento | bool | |
 
 ### 3.3 `store_integrations`
-Igual à especificação v2 (seção 5.2): nível (`api` · `arquivo` · `manual`), provider (ex.: `brpdv`), referência às credenciais no cofre de segredos, frequência, última sincronização, status e último erro. Mais:
+Igual à especificação v2 (seção 5.2): nível (`api` · `arquivo` · `manual`), provider (nome do sistema da loja), referência às credenciais no cofre de segredos, frequência, última sincronização, status e último erro. Mais:
 
 | Campo | Tipo | Observação |
 |---|---|---|
@@ -221,6 +221,7 @@ store_id, pergunta (normalizada), vezes, resposta_da_loja (texto; quando preench
 Cada uma tem uma versão de verdade e uma **de teste** (falsa), para o GG trabalhar nas telas antes do conector e do gateway existirem.
 
 ### 9.1 `InventoryConnector` (sistema da loja)
+O Jotta não depende de um sistema específico: cada sistema de loja ganha o seu conector, e todos respondem a estas mesmas funções. Sem API, vale o conector de planilha ou o manual; se nada servir, os sócios buscam outra saída.
 ```
 listarProdutos(desde?)            → produtos com external_id, gtin, nome, marca, categoria, preço, estoque, foto
 consultarEstoque(external_ids)    → quantidades atuais
@@ -265,5 +266,5 @@ O Jonatan transforma isso em um arquivo de dados iniciais (seed) do banco.
 1. Os nomes dos campos e das etapas estão bons, ou preferem tudo em inglês no código?
 2. A conta da Jotta no gateway: qual empresa e em nome de quem?
 3. O cliente sem conta: guardar só nome e telefone no pedido, ou já criar a tabela `customers` da v2?
-4. O conector BrPDV do Jotta Atende e o do Delivery serão o mesmo código? Se sim, onde ele mora?
+4. Os conectores do Jotta Atende e os do Delivery serão o mesmo código? Se sim, onde eles moram?
 5. Quem gera o arquivo de dados de teste e quando ele fica pronto para o GG começar a vitrine.
