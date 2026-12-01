@@ -76,7 +76,7 @@ Sem WhatsApp pago, sem frota da Jotta, sem vendedores comissionados no sistema. 
 - **Atendimento**: conversas do chat que a IA passou para humano, com aviso sonoro e push.
 - **Falta produto** (seção 9.2 da v2), com estorno integral.
 - Link da vitrine e texto sugerido para a saudação do WhatsApp Business.
-- Indicadores simples do dia (pedidos, faturamento).
+- **Relatórios** (protótipo em 01/12/2026): período (hoje, 7 dias, 30 dias); vendido, pedidos, ticket médio e cancelados com comparação ao período anterior; gráfico de vendas por hora/dia/semana; mais vendidos; entrega x retirada e formas de pagamento; uso e desconto de cada cupom; extrato das taxas de conveniência (pagas no app, já descontadas, e pagas na loja, que vão para a mensalidade); baixar planilha e enviar resumo por WhatsApp. Só vendas feitas pela Jotta; as do balcão continuam no sistema da loja.
 
 ### 3.5 Tela do entregador próprio (PWA)
 - Login, disponível/indisponível, aviso de corrida por **push**, aceitar corrida, ver loja e endereço, campo do **código de entrega**, histórico simples.
