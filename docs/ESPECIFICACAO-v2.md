@@ -2,7 +2,7 @@
 
 Versão 2.0 · novembro/2026 · sócios: GG e Jonatan, em partes iguais
 
-> Documento de referência para o desenvolvimento. As regras de negócio aqui foram definidas pelo GG.
+> Documento de referência para o desenvolvimento. As regras de negócio aqui foram propostas pelo GG; daqui para frente, são decididas pelos sócios. Onde este documento e o [plano do MVP](PLANO-DESENVOLVIMENTO-MVP.md) divergirem sobre o MVP, vale o plano.
 > O que ainda não foi decidido está na seção 15, "Decisões em aberto": **não invente valores para esses itens**.
 > Onde o texto diz **(proposta)**, é uma sugestão ainda não validada pelos sócios.
 
@@ -45,7 +45,7 @@ Plataforma SaaS de **delivery** vendida por assinatura mensal para comércios de
 
 A plataforma é vendida por um **time de vendedores comissionados**, que ganham comissão recorrente enquanto o cliente continuar na carteira deles.
 
-**Modelo de receita da plataforma:** taxa de adesão + mensalidade paga pela loja. A plataforma **não** fica com o dinheiro dos pedidos (ver seção 15 sobre uma possível taxa por pedido).
+**Modelo de receita da plataforma:** taxa de adesão + mensalidade paga pela loja, mais uma **taxa de conveniência** cobrada do cliente em cada pedido (decidido em 01/12/2026; valor inicial R$ 1,99, configurável no admin). O valor dos produtos e a taxa de entrega vão para a loja; só a taxa de conveniência vai para a Jotta, separada pelo split do gateway. Em pedido pago na loja, a taxa é registrada para a loja pagar junto com a mensalidade (regras no plano do MVP, seção 3.3).
 
 ## 2. Atores e áreas do sistema
 
@@ -119,6 +119,8 @@ Implementações previstas: `FakeConnector` (desenvolvimento), `ArquivoConnector
 
 ## 5. Modelo de dados (resumo)
 
+> Para o MVP, os campos de loja, produto, pedido, pagamento, cupom e taxa de conveniência seguem o **contrato de dados** combinado pelos sócios (tarefa #4). Onde ele divergir deste resumo, vale o contrato.
+
 Valores em centavos (`*_cents`). Datas em `timestamptz`. Coordenadas em `geography(Point)` (PostGIS). Pesos em gramas (`*_g`).
 
 ### 5.1 Núcleo
@@ -182,13 +184,15 @@ Valores em centavos (`*_cents`). Datas em `timestamptz`. Coordenadas em `geograp
 ### 6.3 Checkout
 1. Sacola com itens e subtotal; valida o **pedido mínimo** e **revalida o estoque** (seção 4.3).
 2. **Entrega ou retirada.**
-   - Entrega: endereço (rua/número, complemento, bairro), geocodificado para lat/lng. **Frete = tabela de frete por distância** (seção 11.1), calculado da loja até o endereço. Mostrar distância e frete antes de pagar.
+   - Entrega: endereço (rua/número, complemento, bairro), geocodificado para lat/lng. **Taxa de entrega:** com entregadores próprios (plano básico e MVP), é **definida pela loja** (fixa, por bairro, ou grátis acima de um valor) e vai inteira para ela. Com a rede de entregadores Jotta (depois do MVP), vale a **tabela de frete por distância** (seção 11.1). Mostrar a taxa antes de pagar.
    - Retirada: frete zero; mostra endereço da loja.
+   - **Cupom da loja** (opcional): o cliente digita o código; o desconto sai do valor da loja. Regras dos cupons no plano do MVP, seção 3.3.
+   - O resumo mostra subtotal, taxa de entrega, desconto, **taxa de conveniência** e, se a loja repassar a taxa do cartão, o acréscimo do parcelamento.
 3. Nome e WhatsApp do cliente (+ opt-in para receber atualizações).
 4. **Etapas do segmento**, quando houver (seção 10): envio de receita, declaração de maioridade, preferência para item em falta etc.
 5. **Pagamento:**
    - **Entrega: só Pix ou cartão online.** **Não aceitar dinheiro** (decisão do GG para o início). Mostrar o aviso: "Pedidos com entrega são pagos pelo app."
-   - **Retirada:** Pix, cartão online **ou cartão na maquininha no balcão** (pagamento fora do sistema; a loja marca como pago ao entregar).
+   - **Retirada:** Pix, cartão online **ou combinar o pagamento com a loja** (pagamento fora do sistema; a loja fecha o pedido no painel quando o cliente paga).
 6. Pix: QR code + copia-e-cola; o pedido só vai para a loja **depois da confirmação do pagamento** (webhook). Cartão: aprovação online.
 7. Tela de confirmação com número do pedido, acompanhamento por etapas e, se for entrega, o **código de entrega**.
 
@@ -355,6 +359,8 @@ No perfil **mercado de bairro**, a falta de um item não cancela o pedido inteir
 ## 11. Frete e raio (admin)
 
 ### 11.1 Tabela de frete
+> Vale só para a entrega pela **rede de entregadores Jotta**, que fica fora do MVP. Loja com entregadores próprios define a própria taxa de entrega (seção 6.3).
+
 - Faixas por distância da loja até o cliente, editáveis pelo admin. Exemplo **provisório** (valores a definir pelos sócios):
 
 | Distância | Frete |
@@ -426,7 +432,7 @@ Implementação: job agendado (`pg_cron` → Edge Function) que monta os número
 ## 13. Integrações externas
 
 ### 13.1 Pagamentos (gateway com split)
-- Requisitos do gateway escolhido: Pix (QR + copia-e-cola + webhook), cartão de crédito online, **split** entre várias contas (loja, entregador, vendedor, plataforma), **estorno** total e **parcial**, **assinatura recorrente**, contas/subcontas para lojas, entregadores e vendedores.
+- Requisitos do gateway escolhido: Pix (QR + copia-e-cola + webhook), cartão de crédito online, **split** entre várias contas (loja, entregador, vendedor, plataforma; no MVP, loja e Jotta para a taxa de conveniência), **estorno** total e **parcial**, **assinatura recorrente**, contas/subcontas para lojas, entregadores e vendedores.
 - Requisitos novos vindos dos segmentos: **pré-autorização de cartão com captura de valor menor** (mercado, itens por peso) e, se for decidido, **cobrança recorrente para o consumidor final** (recompra da ração). Incluir na investigação 1.0.
 - **Split de um pedido com entrega pela rede:** produtos → loja; frete → entregador. **O frete do entregador só deve ser liberado após o código de entrega.** Ver se o gateway permite reter/liberar parte do split; se não, definir alternativa (ex.: frete para a loja e repasse ao entregador após a confirmação). **Esta é a primeira investigação técnica (Fase 1, item 1.0).**
 - **Split do pagamento de adesão/mensalidade:** percentual do vendedor → vendedor; restante → plataforma.
@@ -457,13 +463,13 @@ Implementação: job agendado (`pg_cron` → Edge Function) que monta os número
 
 ### Fase 1, MVP (testar com UMA loja do segmento piloto)
 O segmento recomendado para o piloto é **casa de ração / pet shop** (decisão em aberto, seção 15).
-- **1.0 Investigação do gateway**: comparar Mercado Pago, Asaas e Pagar.me nos requisitos da seção 13.1, especialmente reter/liberar o frete. Apresentar aos sócios uma recomendação com prós e contras e taxas. **Os sócios decidem.**
+- **1.0 Investigação do gateway**: comparar Mercado Pago, Asaas e Pagar.me nos requisitos da seção 13.1. No MVP o ponto principal é o **split da taxa de conveniência** para a Jotta; reter/liberar o frete só importa com a rede. Apresentar aos sócios uma recomendação com prós e contras e taxas. **Os sócios decidem.**
 - **1.0b Investigação da integração** (novo): levantar qual sistema a loja piloto usa e o que ele permite (API, exportação de arquivo, webhooks). Apresentar aos sócios. **Os sócios decidem** o primeiro conector.
 - 1.1 Projeto base: Next.js + Supabase + Vercel, auth por telefone/e-mail, papéis, RLS, deploy de teste, **tabela de segmentos e estrutura de ganchos**.
-- 1.2 Admin mínimo: criar loja manualmente com segmento; configurações (tabela de frete, raio, tempo de aceite).
+- 1.2 Admin mínimo: criar loja manualmente com segmento; configurações globais (valor da taxa de conveniência). Tabela de frete, raio e tempo de aceite só com a rede.
 - 1.3 **Integração**: nível manual + o primeiro conector (API ou arquivo); sincronização, margem de segurança, devolução do pedido.
 - 1.4 Painel da loja: produtos no delivery, disponibilidade manual com horário de volta, horários, pedido mínimo.
-- 1.5 Vitrine pública + checkout + cálculo de frete + Pix/cartão + webhook.
+- 1.5 Vitrine pública + checkout + taxa de entrega da loja + cupom + taxa de conveniência + Pix/cartão (split) + webhook.
 - 1.6 Painel de pedidos em tempo real + status + impressão.
 - 1.7 WhatsApp: avisos ao consumidor (seção 6.5), com provider de desenvolvimento primeiro e Cloud API depois.
 - 1.8 Entregadores: cadastro, disponibilidade, localização, despacho por raio, ACEITO pelo WhatsApp, disputa, código de entrega, entregadores próprios.
@@ -491,8 +497,8 @@ O segmento recomendado para o piloto é **casa de ração / pet shop** (decisão
 
 **Mantidas da v1**
 1. **Gateway de pagamento**: Mercado Pago, Asaas ou Pagar.me (após a investigação 1.0).
-2. **Como liberar o frete só após o código de entrega** (depende do gateway).
-3. **Valores da tabela de frete** e limite máximo de distância de entrega.
+2. **Como liberar o frete só após o código de entrega** (depende do gateway). Só com a rede de entregadores, fora do MVP.
+3. **Valores da tabela de frete** e limite máximo de distância de entrega. Só com a rede; no MVP a taxa é da loja.
 4. **Raio de busca** inicial e quanto ampliar quando ninguém está no raio.
 5. **Tempo máximo para aceite** antes do cancelamento automático.
 6. **Valores de adesão e mensalidade**; existência de planos diferentes.
@@ -500,7 +506,7 @@ O segmento recomendado para o piloto é **casa de ração / pet shop** (decisão
 8. **Quem paga o desconto de retenção** (só a plataforma ou também a comissão do vendedor).
 9. **Dias de atraso** até suspender uma loja inadimplente.
 10. **Procedimento sem código de entrega** (cliente sem acesso ao código).
-11. **Taxa da plataforma por pedido**: hoje a receita é só adesão + mensalidade. Haverá alguma?
+11. ~~**Taxa da plataforma por pedido**~~ **Decidido em 01/12/2026:** taxa de conveniência cobrada do cliente, valor inicial R$ 1,99, configurável no admin (seção 1).
 12. **Texto do contrato e dos termos de uso** (com advogado) e da política de privacidade.
 13. **Nome e domínio do produto** (o sistema usa `seuapp.com.br` como provisório; "Jotta" é o nome de trabalho).
 14. Se o **dinheiro na entrega** voltará no futuro (hoje: não aceito).
@@ -518,7 +524,7 @@ O segmento recomendado para o piloto é **casa de ração / pet shop** (decisão
 23. **Bebidas:** o que acontece com o pagamento e o frete quando a entrega é recusada por falta de documento ou menor de idade (estorno integral, parcial, quem paga o frete).
 24. **Ração/pet:** recompra é só lembrete ou também cobrança automática recorrente (afeta o gateway); com quantos dias de antecedência lembrar.
 25. **Ração/pet:** peso a partir do qual o pedido é "entrega pesada" e quais veículos podem levar.
-26. **Tabela de frete única ou por segmento** (ex.: adicional para entrega pesada).
+26. **Tabela de frete única ou por segmento** (ex.: adicional para entrega pesada). Só com a rede.
 27. **Mercado:** como cobrar a diferença da pesagem (pré-autorização com margem, cobrança do estimado e estorno parcial) e a variação máxima aceita sem perguntar ao cliente.
 28. **Substituição de item em falta** só no mercado ou também nos outros segmentos.
 29. **Padaria:** itens de produção própria ficam no nível manual mesmo com a loja integrada?

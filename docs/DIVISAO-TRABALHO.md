@@ -8,7 +8,7 @@
 
 ## 1. A ideia
 
-GG e Jonatan são sócios em partes iguais do projeto. A divisão abaixo não é de propriedade: só diz quem é o responsável por desenvolver cada parte. Cada um fica com um lado do sistema:
+GG e Jonatan são sócios em partes iguais do projeto. A divisão abaixo não é de propriedade: só diz quem é o responsável por desenvolver cada parte. Cada um fica com um lado do sistema: **GG no frontend, Jonatan no backend**. Quando uma funcionalidade tem os dois lados (por exemplo, cupons), as telas ficam com o GG e as regras, o banco e as APIs ficam com o Jonatan.
 
 - **GG: idealizador, e o que as pessoas veem e usam.** Traz a visão do produto e cuida da vitrine, do checkout, do painel da loja, da tela do entregador, do chat e do piloto na loja.
 - **Jonatan: o que fica por trás e o contato com a BrPDV.** Banco de dados, segurança, integração com o sistema da loja (BrPDV), pagamento, push e revisão de segurança. É ele quem fala com o pessoal da BrPDV.
@@ -24,11 +24,11 @@ Os dois usam o Claude Code apontado para este repositório. As regras de branch 
 | **M0 Preparação** | Decisões (gateway, primeiro conector, loja piloto) e contas (Supabase, Vercel) | Contato com a BrPDV: documentação, acesso técnico e ambiente de teste. Investigação técnica do BrPDV e comparação dos gateways |
 | **Contrato de dados** | **Os dois juntos, antes do M1** (seção 3) | |
 | **M1 Fundação** | Admin mínimo: tela para criar loja | Projeto base, deploy, banco, migrações, login, papéis, RLS, segmentos |
-| **M2 Catálogo e integração** | Cadastro manual de produtos e tela de integração no painel | `InventoryConnector`: conector BrPDV ou planilha, sincronização, margem de segurança, log |
-| **M3 Vitrine e checkout** | Vitrine, busca, sacola, endereço, taxa de entrega da loja, página do pedido | `PaymentProvider`: Pix, cartão, webhook, estorno; revalidação de estoque no servidor |
-| **M4 Painel e push** | Painel de pedidos em tempo real, impressão, fluxo "falta produto" | Devolução do pedido ao sistema da loja, `NotificationProvider` (push) |
+| **M2 Catálogo e integração** | Cadastro manual de produtos, tela de Produtos (foto, esconder) e tela de integração no painel | `InventoryConnector`: conector BrPDV ou planilha, sincronização, margem de segurança, log; botão "Atualizar" (estoque e produtos novos); busca de foto por código de barras |
+| **M3 Vitrine e checkout** | Vitrine, menu de categorias, busca, sacola (cupom, taxa de conveniência, parcelamento), endereço, taxa de entrega da loja, página do pedido, histórico no navegador | `PaymentProvider`: Pix, cartão, webhook, estorno, **split da taxa de conveniência**; revalidação de estoque e cálculo do total no servidor; regras de cupom (incluindo "só clientes cadastrados"); registro da taxa de conveniência |
+| **M4 Painel e push** | Painel de pedidos em tempo real, impressão, fluxo "falta produto"; telas de cupons (com arte para as redes), relatórios e configurações | Devolução do pedido ao sistema da loja, `NotificationProvider` (push); fechamento do pedido pago na loja e confirmação do cliente em 24 h; dados dos relatórios e extrato das taxas de conveniência |
 | **M5 Entregador** | Tela PWA do entregador, aceite, código de entrega | Regra "primeiro que aceitar leva" no banco, tentativas limitadas do código |
-| **M6 Chat IA** | Janela de chat, tela de atendimento no painel | `ChatProvider`: IA com dados da loja, limites de custo, registro das conversas |
+| **M6 Chat IA** | Janela de chat, tela de atendimento no painel | `ChatProvider`: IA com dados da loja e suas ferramentas (buscar produto, ver pedido, chamar atendente), limites de custo, registro das conversas |
 | **M7 Ração/pet e acabamento** | Repetir pedido, lembrete de recompra, bloqueio de remédio, textos legais | Revisão de segurança (pagamento, webhooks, RLS, credenciais), monitoramento de erros |
 | **M8 Piloto** | Implantação na loja, saudação do WhatsApp Business, treino da equipe | Gateway em produção, conexão com o sistema da loja junto com a BrPDV, acompanhar erros |
 
