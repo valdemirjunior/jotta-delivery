@@ -13,9 +13,27 @@ Plataforma de **delivery para o comércio local**: casa de ração/pet shop, dep
 
 O MVP será validado com **uma casa de ração/pet shop**, com entregadores próprios da loja. Detalhes em [docs/PLANO-DESENVOLVIMENTO-MVP.md](docs/PLANO-DESENVOLVIMENTO-MVP.md).
 
-## Stack prevista
+## Stack
 
-Next.js (PWA), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
+Next.js 16 (App Router, PWA, TypeScript, Tailwind CSS), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
+
+## Como rodar no seu computador
+
+Precisa do Node.js 20.9 ou mais novo (recomendado: 22).
+
+```bash
+npm install        # só na primeira vez ou quando o package.json mudar
+npm run dev        # abre em http://localhost:3000
+```
+
+Antes de abrir um pull request:
+
+```bash
+npm run check      # lint + verificação de tipos
+npm run build      # confere se o app compila
+```
+
+O GitHub roda as mesmas verificações em cada pull request (`.github/workflows/verificacao.yml`).
 
 ## Documentação
 
@@ -39,4 +57,4 @@ O repositório é compartilhado entre GG e Jonatan, e cada um trabalha em uma et
 
 ## Status
 
-Repositório inicial, só com documentação. O código do app começa na etapa M1 do plano.
+M1 (Fundação) em andamento: projeto base do app criado. Banco, login e dados de teste vêm nos próximos pull requests da tarefa #6.
