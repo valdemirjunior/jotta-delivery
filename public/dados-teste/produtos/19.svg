@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F6F2EA"/>
+  <rect x="110" y="70" width="180" height="200" rx="24" fill="#3B6FB6"/>
+  <rect x="140" y="120" width="120" height="60" rx="10" fill="#FFFFFF" opacity="0.9"/>
+  <text x="200" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1A1D23">Shampoo para cães</text>
+  <text x="200" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#1A1D23">500 ml</text>
+</svg>

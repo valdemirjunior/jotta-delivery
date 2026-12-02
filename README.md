@@ -49,6 +49,8 @@ npm run db:stop    # desliga
 
 Copie `.env.example` para `.env.local` e preencha com os valores do `db:start`. Migrações ficam em `supabase/migrations/` e os testes em `supabase/tests/database/`.
 
+**Dados de teste:** o `db:reset` carrega a loja **Pet Shop Amigo Fiel** (`supabase/seed.sql`), com 11 categorias e 27 produtos do protótipo. Vitrine de teste: slug `amigofiel`. Logins (senha `jotta-teste-123`): `admin@jotta.local`, `dono@amigofiel.local` e `equipe@amigofiel.local`. As fotos de exemplo ficam em `public/dados-teste/produtos/`.
+
 Na vitrine (visitante sem login), a tabela `stores` não libera a coluna `payment_account_id`. Por isso, peça as colunas pelo nome, por exemplo `select('id, slug, nome_fantasia, whatsapp, logo_url, delivery_aberto')`, e não `select('*')`.
 
 ## Documentação
@@ -73,4 +75,4 @@ O repositório é compartilhado entre GG e Jonatan, e cada um trabalha em uma et
 
 ## Status
 
-M1 (Fundação) em andamento: projeto base do app e núcleo do banco (lojas, configurações, papéis e RLS). Dados de teste e login vêm nos próximos pull requests da tarefa #6.
+M1 (Fundação) em andamento: projeto base do app e núcleo do banco (lojas, configurações, papéis e RLS), catálogo e dados de teste. Login e API do admin vêm a seguir.

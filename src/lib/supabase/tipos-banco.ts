@@ -23,7 +23,53 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "profiles": {
+            "categories": {
+                  Row: {
+                    "external_id": string | null,"grupo": string | null,"id": string,"nome": string,"ordem": number,"store_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "external_id"?: string | null,"grupo"?: string | null,"id"?: string,"nome": string,"ordem"?: number,"store_id": string
+                  }
+                  Update: {
+                    "external_id"?: string | null,"grupo"?: string | null,"id"?: string,"nome"?: string,"ordem"?: number,"store_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "categories_store_id_fkey"
+      columns: ["store_id"]
+isOneToOne: false
+      referencedRelation: "stores"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"products": {
+                  Row: {
+                    "atributos_segmento": NonNullable<Json>,"atualizado_em": string,"category_id": string | null,"criado_em": string,"descricao": string | null,"disponivel": boolean,"estoque_atualizado_em": string | null,"estoque_qtd": number | null,"external_id": string | null,"foto_origem": Database["public"]['Enums']["foto_origem"],"foto_sugerida_url": string | null,"foto_url": string | null,"gtin": string | null,"id": string,"marca": string | null,"mostrar_no_delivery": boolean,"nome": string,"novo_desde": string | null,"preco_cents": number,"source": Database["public"]['Enums']["origem_produto"],"store_id": string,"volta_em": string | null,"volta_texto": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atributos_segmento"?: NonNullable<Json>,"atualizado_em"?: string,"category_id"?: string | null,"criado_em"?: string,"descricao"?: string | null,"disponivel"?: boolean,"estoque_atualizado_em"?: string | null,"estoque_qtd"?: number | null,"external_id"?: string | null,"foto_origem"?: Database["public"]['Enums']["foto_origem"],"foto_sugerida_url"?: string | null,"foto_url"?: string | null,"gtin"?: string | null,"id"?: string,"marca"?: string | null,"mostrar_no_delivery"?: boolean,"nome": string,"novo_desde"?: string | null,"preco_cents": number,"source"?: Database["public"]['Enums']["origem_produto"],"store_id": string,"volta_em"?: string | null,"volta_texto"?: string | null
+                  }
+                  Update: {
+                    "atributos_segmento"?: NonNullable<Json>,"atualizado_em"?: string,"category_id"?: string | null,"criado_em"?: string,"descricao"?: string | null,"disponivel"?: boolean,"estoque_atualizado_em"?: string | null,"estoque_qtd"?: number | null,"external_id"?: string | null,"foto_origem"?: Database["public"]['Enums']["foto_origem"],"foto_sugerida_url"?: string | null,"foto_url"?: string | null,"gtin"?: string | null,"id"?: string,"marca"?: string | null,"mostrar_no_delivery"?: boolean,"nome"?: string,"novo_desde"?: string | null,"preco_cents"?: number,"source"?: Database["public"]['Enums']["origem_produto"],"store_id"?: string,"volta_em"?: string | null,"volta_texto"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "products_category_id_fkey"
+      columns: ["category_id"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "products_store_id_fkey"
+      columns: ["store_id"]
+isOneToOne: false
+      referencedRelation: "stores"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"profiles": {
                   Row: {
                     "atualizado_em": string,"criado_em": string,"email": string | null,"id": string,"nome": string | null,"telefone": string | null
                   }
@@ -142,7 +188,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "papel": "admin"|"dono"|"equipe","quem_paga_taxa_cartao": "loja"|"cliente","segmento": "racao_pet","status_loja": "ativa"|"suspensa"|"cancelada","taxa_entrega_modo": "fixa"|"bairro"
+            "foto_origem": "sistema"|"propria"|"achada"|"nenhuma","origem_produto": "api"|"arquivo"|"manual","papel": "admin"|"dono"|"equipe","quem_paga_taxa_cartao": "loja"|"cliente","segmento": "racao_pet","status_loja": "ativa"|"suspensa"|"cancelada","taxa_entrega_modo": "fixa"|"bairro"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -262,7 +308,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "papel": ["admin", "dono", "equipe"],"quem_paga_taxa_cartao": ["loja", "cliente"],"segmento": ["racao_pet"],"status_loja": ["ativa", "suspensa", "cancelada"],"taxa_entrega_modo": ["fixa", "bairro"]
+            "foto_origem": ["sistema", "propria", "achada", "nenhuma"],"origem_produto": ["api", "arquivo", "manual"],"papel": ["admin", "dono", "equipe"],"quem_paga_taxa_cartao": ["loja", "cliente"],"segmento": ["racao_pet"],"status_loja": ["ativa", "suspensa", "cancelada"],"taxa_entrega_modo": ["fixa", "bairro"]
           }
         }
 } as const
