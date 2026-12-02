@@ -19,3 +19,18 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+
+  banco:
+    name: Banco (migrações e testes de acesso)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sobe o Supabase local
+        run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit,realtime,storage-api,postgres-meta
+      - name: Testes de RLS
+        run: npx supabase test db

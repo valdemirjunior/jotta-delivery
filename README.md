@@ -35,6 +35,22 @@ npm run build      # confere se o app compila
 
 O GitHub roda as mesmas verificações em cada pull request (`.github/workflows/verificacao.yml`).
 
+### Banco local (Supabase)
+
+Precisa do Docker rodando.
+
+```bash
+npm run db:start   # sobe o banco local; no fim mostra a URL e as chaves para o .env.local
+npm run db:reset   # apaga o banco local e aplica as migrações (e os dados de teste) do zero
+npm run db:test    # testes das regras de acesso (RLS)
+npm run db:types   # atualiza os tipos do banco em src/lib/supabase/tipos-banco.ts
+npm run db:stop    # desliga
+```
+
+Copie `.env.example` para `.env.local` e preencha com os valores do `db:start`. Migrações ficam em `supabase/migrations/` e os testes em `supabase/tests/database/`.
+
+Na vitrine (visitante sem login), a tabela `stores` não libera a coluna `payment_account_id`. Por isso, peça as colunas pelo nome, por exemplo `select('id, slug, nome_fantasia, whatsapp, logo_url, delivery_aberto')`, e não `select('*')`.
+
 ## Documentação
 
 | Documento | Conteúdo |
@@ -57,4 +73,4 @@ O repositório é compartilhado entre GG e Jonatan, e cada um trabalha em uma et
 
 ## Status
 
-M1 (Fundação) em andamento: projeto base do app criado. Banco, login e dados de teste vêm nos próximos pull requests da tarefa #6.
+M1 (Fundação) em andamento: projeto base do app e núcleo do banco (lojas, configurações, papéis e RLS). Dados de teste e login vêm nos próximos pull requests da tarefa #6.
