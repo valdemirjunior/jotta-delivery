@@ -17,9 +17,52 @@ Plataforma de **delivery para o comércio local**: casa de ração/pet shop, dep
 
 O MVP será validado com **uma casa de ração/pet shop**, com entregadores próprios da loja. Detalhes em [docs/PLANO-DESENVOLVIMENTO-MVP.md](docs/PLANO-DESENVOLVIMENTO-MVP.md).
 
-## Stack prevista
+## Stack
 
-Next.js (PWA), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
+Next.js 16 (App Router, PWA, TypeScript, Tailwind CSS), Supabase (Postgres + PostGIS, Auth, Realtime, Storage) e Vercel.
+
+## Como rodar no seu computador
+
+Precisa do Node.js 20.9 ou mais novo (recomendado: 22).
+
+```bash
+npm install        # só na primeira vez ou quando o package.json mudar
+npm run dev        # abre em http://localhost:3000
+```
+
+Antes de abrir um pull request:
+
+```bash
+npm run check      # lint + verificação de tipos
+npm run build      # confere se o app compila
+```
+
+O GitHub roda as mesmas verificações em cada pull request (`.github/workflows/verificacao.yml`).
+
+### Banco local (Supabase)
+
+Precisa do Docker rodando.
+
+```bash
+npm run db:start   # sobe o banco local; no fim mostra a URL e as chaves para o .env.local
+npm run db:reset   # apaga o banco local e aplica as migrações (e os dados de teste) do zero
+npm run db:test    # testes das regras de acesso (RLS)
+npm run db:types   # atualiza os tipos do banco em src/lib/supabase/tipos-banco.ts
+npm run db:stop    # desliga
+```
+
+Copie `.env.example` para `.env.local` e preencha com os valores do `db:start`. Migrações ficam em `supabase/migrations/` e os testes em `supabase/tests/database/`.
+
+**Dados de teste:** o `db:reset` carrega a loja **Pet Shop Amigo Fiel** (`supabase/seed.sql`), com 11 categorias e 27 produtos do protótipo. Vitrine de teste: slug `amigofiel`. Logins (senha `jotta-teste-123`): `admin@jotta.local`, `dono@amigofiel.local` e `equipe@amigofiel.local`. As fotos de exemplo ficam em `public/dados-teste/produtos/`.
+
+Na vitrine (visitante sem login), a tabela `stores` não libera a coluna `payment_account_id`. Por isso, peça as colunas pelo nome, por exemplo `select('id, slug, nome_fantasia, whatsapp, logo_url, delivery_aberto')`, e não `select('*')`.
+
+
+### Banco no Supabase (projeto de teste)
+
+O projeto de teste na nuvem é o `dhcpervfvbjldvdszjnl`. A cada merge na `main` que mexa em `supabase/migrations/`, o GitHub aplica as migrações novas lá (`.github/workflows/banco-deploy.yml`), desde que os segredos `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD` estejam cadastrados no repositório (Settings › Secrets and variables › Actions). Os dados de teste não vão para a nuvem.
+
+Para aplicar à mão, do seu computador: `npx supabase login` e depois `npm run db:push:teste` (pede a senha do banco).
 
 ## Documentação
 
@@ -43,4 +86,4 @@ O repositório é compartilhado entre GG e Jonatan, e cada um trabalha em uma et
 
 ## Status
 
-Repositório inicial, só com documentação. O código do app começa na etapa M1 do plano.
+M1 (Fundação) em andamento: projeto base do app e núcleo do banco (lojas, configurações, papéis e RLS), catálogo e dados de teste. Login e API do admin vêm a seguir.

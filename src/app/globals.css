@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Cores e fontes do protótipo (ver CLAUDE.md, seção "Visual"). */
+:root {
+  --laranja: #ff5a1f;
+  --grafite: #1a1d23;
+  --creme: #f6f2ea;
+  --branco: #ffffff;
+  --verde: #1e8e5a;
+  --vermelho: #b4400f;
+}
+
+@theme inline {
+  --color-laranja: var(--laranja);
+  --color-grafite: var(--grafite);
+  --color-creme: var(--creme);
+  --color-branco: var(--branco);
+  --color-verde: var(--verde);
+  --color-vermelho: var(--vermelho);
+  --font-sans: var(--font-inter);
+  --font-titulo: var(--font-outfit);
+}
+
+body {
+  background: var(--creme);
+  color: var(--grafite);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
