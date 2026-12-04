@@ -52,7 +52,7 @@ O acréscimo do parcelamento quando a loja repassa a taxa ao cliente (`acrescimo
 - **Habilitação:** contas que nunca usaram split precisam liberar a criação (Integrações › Segurança); sem isso a API responde `invalid_action`.
 - **Webhooks:** `PAYMENT_SPLIT_DONE` chega uma vez por split liquidado (no parcelado, um por parcela). Status do split: `PENDING`, `AWAITING_CREDIT`, `DONE`, `CANCELLED`, `REFUSED`, `REFUNDED`.
 
-## 3. Ponto em aberto: de quem é a conta da loja
+## 3. Conta da loja: subconta da Jotta (decidido em 04/12/2026)
 
 A Jotta precisa criar a cobrança **na conta da loja**, o que exige a chave de API daquela conta. Há dois caminhos:
 
@@ -60,6 +60,8 @@ A Jotta precisa criar a cobrança **na conta da loja**, o que exige a chave de A
 |---|---|---|
 | **A. Loja como subconta da Jotta** (recomendado) | A Jotta cria a conta Asaas da loja pela API (subconta, no CNPJ e com a conta bancária da loja). A Jotta guarda a chave da subconta e recebe o `walletId` na criação | É o modelo que o Asaas documenta para plataformas. O dinheiro é da loja (saldo e saques próprios); a Jotta é a conta raiz e recebe o split dentro do "arranjo" |
 | **B. Loja com conta Asaas própria** | A loja já tem conta e entrega uma chave de API para a Jotta | A documentação cita uma "lista de carteiras autorizadas a receber split fora do arranjo" (`WALLET_REMOVED_FROM_OUTSIDE_ARRANGEMENT_ALLOW_LIST`), mas não explica como a Jotta entra nela. **Perguntar ao Asaas** antes de prometer este caminho |
+
+**Decisão (Jonatan, 04/12/2026): caminho A.** Cada loja ganha uma subconta Asaas criada pela Jotta via API, no CNPJ e com a conta bancária da loja; `stores.payment_account_id` guarda o id dessa subconta e a chave dela fica no cofre de segredos. O GG confirma na revisão deste PR.
 
 Com o caminho A, a conta raiz da Jotta precisa existir antes do piloto (já previsto: CNPJ da Jotta, plano do MVP seção 7).
 
