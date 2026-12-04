@@ -70,6 +70,26 @@ Igual à especificação v2 (seção 5.2): nível (`api` · `arquivo` · `manual
 |---|---|---|
 | le_clientes | bool | o sistema da loja deixa a Jotta conferir o cadastro de clientes? Libera o cupom "só clientes cadastrados" |
 
+### 3.4 Acesso e configuração da Jotta
+Tabelas da base (tarefa #6) que o contrato ainda não listava. Proposta junto com o PR do banco.
+
+| Tabela | Campos | Observação |
+|---|---|---|
+| `profiles` | id (= usuário do Supabase Auth), nome, telefone, email | criada sozinha no cadastro. Só lojista, equipe e admin têm conta; o cliente da vitrine não |
+| `user_roles` | user_id, papel (`admin` · `dono` · `equipe`), store_id | uma pessoa pode ter mais de um papel. `admin` (sócios da Jotta) não tem loja; `dono` e `equipe` sempre têm |
+| `segments` | codigo (`racao_pet`), nome, ativo, modulos (json) | o admin liga o segmento quando o módulo fica pronto |
+| `settings` | taxa_conveniencia_cents (199), atualizado_em | configuração global, uma linha só, editável só pelo admin |
+
+Quem pode o quê:
+
+| | Visitante da vitrine | Equipe | Dono | Admin |
+|---|---|---|---|---|
+| Ver loja ativa e a configuração dela | sim | sim | sim | sim |
+| Ver loja suspensa ou cancelada | não | a sua | a sua | todas |
+| Ver `payment_account_id` | não | não | não | só pelo servidor |
+| Editar loja e configuração | não | não | a sua (menos slug, segmento, status e conta do gateway) | todas |
+| Criar loja, dar papéis, mudar a taxa de conveniência | não | não | não | sim |
+
 ## 4. Catálogo
 
 ### 4.1 `categories`
