@@ -53,6 +53,13 @@ Copie `.env.example` para `.env.local` e preencha com os valores do `db:start`. 
 
 Na vitrine (visitante sem login), a tabela `stores` não libera a coluna `payment_account_id`. Por isso, peça as colunas pelo nome, por exemplo `select('id, slug, nome_fantasia, whatsapp, logo_url, delivery_aberto')`, e não `select('*')`.
 
+
+### Banco no Supabase (projeto de teste)
+
+O projeto de teste na nuvem é o `dhcpervfvbjldvdszjnl`. A cada merge na `main` que mexa em `supabase/migrations/`, o GitHub aplica as migrações novas lá (`.github/workflows/banco-deploy.yml`), desde que os segredos `SUPABASE_ACCESS_TOKEN` e `SUPABASE_DB_PASSWORD` estejam cadastrados no repositório (Settings › Secrets and variables › Actions). Os dados de teste não vão para a nuvem.
+
+Para aplicar à mão, do seu computador: `npx supabase login` e depois `npm run db:push:teste` (pede a senha do banco).
+
 ## Documentação
 
 | Documento | Conteúdo |
