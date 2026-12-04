@@ -47,6 +47,7 @@ Precisa do Docker rodando.
 npm run db:start   # sobe o banco local; no fim mostra a URL e as chaves para o .env.local
 npm run db:reset   # apaga o banco local e aplica as migrações (e os dados de teste) do zero
 npm run db:test    # testes das regras de acesso (RLS)
+npm test           # testes da API (precisa do banco local ligado)
 npm run db:types   # atualiza os tipos do banco em src/lib/supabase/tipos-banco.ts
 npm run db:stop    # desliga
 ```
@@ -72,6 +73,7 @@ Para aplicar à mão, do seu computador: `npx supabase login` e depois `npm run 
 | [docs/MUDANCA-ATENDIMENTO-SITE.md](docs/MUDANCA-ATENDIMENTO-SITE.md) | Saída do atendimento automatizado do WhatsApp para chat no site + push. |
 | [docs/PLANO-DESENVOLVIMENTO-MVP.md](docs/PLANO-DESENVOLVIMENTO-MVP.md) | Plano do MVP, marcos M0 a M8. |
 | [docs/DIVISAO-TRABALHO.md](docs/DIVISAO-TRABALHO.md) | Quem faz o quê entre GG e Jonatan em cada marco (proposta). |
+| [docs/API.md](docs/API.md) | Rotas da API do backend (login, admin) e como as telas leem o banco. |
 | [docs/CONTRATO-DADOS.md](docs/CONTRATO-DADOS.md) | Formato de loja, produto, pedido, pagamento, cupom e chat que liga as telas e a parte de trás (rascunho, tarefa #4). |
 
 ## Como colaborar
@@ -86,4 +88,4 @@ O repositório é compartilhado entre GG e Jonatan, e cada um trabalha em uma et
 
 ## Status
 
-M1 (Fundação) em andamento: projeto base do app e núcleo do banco (lojas, configurações, papéis e RLS), catálogo e dados de teste. Login e API do admin vêm a seguir.
+M1 (Fundação) em andamento: projeto base do app e núcleo do banco (lojas, configurações, papéis e RLS), catálogo e dados de teste. Login e API do admin para criar loja prontos (ver docs/API.md).
