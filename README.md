@@ -2,6 +2,10 @@
 
 Plataforma de **delivery para o comércio local**: casa de ração/pet shop, depósito de bebidas, padaria, mercado de bairro e farmácia.
 
+## Meta do produto
+
+> Um cardápio online para qualquer comércio local, independente do segmento: o cliente pede e paga pela vitrine da loja, o pedido chega no painel da loja, e o sistema fica pronto para receber a rede de entregadores da Jotta.
+
 ## O que é
 
 - **Exclusivamente delivery.** Não é sistema de gestão de loja: estoque, caixa, fiscal e financeiro continuam no sistema que a loja já usa.
