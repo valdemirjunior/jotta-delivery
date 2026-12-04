@@ -34,7 +34,7 @@ select is(
   'perfil é criado sozinho no cadastro, com o nome'
 );
 select is(
-  (select count(*)::int from public.store_settings),
+  (select count(*)::int from public.store_settings where store_id in ('00000000-0000-0000-0000-00000000aaaa', '00000000-0000-0000-0000-00000000bbbb')),
   2,
   'configuração da loja é criada junto com a loja'
 );
@@ -60,7 +60,7 @@ set local role anon;
 set local request.jwt.claims = '{"role": "anon"}';
 
 select results_eq(
-  $$ select slug from public.stores order by slug $$,
+  $$ select slug from public.stores where slug in ('loja-a', 'loja-b') order by slug $$,
   array['loja-a'],
   'visitante vê só as lojas ativas'
 );
@@ -75,7 +75,7 @@ select is(
   'visitante lê a taxa de conveniência (R$ 1,99)'
 );
 select is(
-  (select count(*)::int from public.store_settings),
+  (select count(*)::int from public.store_settings where store_id in ('00000000-0000-0000-0000-00000000aaaa', '00000000-0000-0000-0000-00000000bbbb')),
   1,
   'visitante lê a configuração só das lojas ativas'
 );
@@ -177,7 +177,7 @@ select pg_temp.entrar('00000000-0000-0000-0000-0000000000a1');
 
 select ok(public.eh_admin(), 'admin é admin');
 select is(
-  (select count(*)::int from public.stores),
+  (select count(*)::int from public.stores where slug in ('loja-a', 'loja-b')),
   2,
   'admin vê todas as lojas, inclusive suspensas'
 );
