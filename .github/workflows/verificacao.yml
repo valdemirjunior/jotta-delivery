@@ -34,3 +34,5 @@ jobs:
         run: npx supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit,realtime,storage-api,postgres-meta
       - name: Testes de RLS
         run: npx supabase test db
+      - name: Testes da API
+        run: npm test
