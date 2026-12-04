@@ -22,8 +22,13 @@ Só para quem tem papel `admin`: 401 sem login, 403 para os outros.
 |---|---|---|
 | `GET /api/admin/lojas` | — | `{ lojas: [{ id, slug, nome_fantasia, segment, status, delivery_aberto, criado_em }] }` |
 | `POST /api/admin/lojas` | `{ slug, nome_fantasia, dono_email, dono_nome?, whatsapp?, segment? }` | 201 `{ loja, dono: { id, email, convidado, link_convite } }`; 400 dados inválidos; 409 slug já usado |
+| `GET /api/admin/configuracao` | — | `{ taxa_conveniencia_cents, atualizado_em }` |
+| `PATCH /api/admin/configuracao` | `{ taxa_conveniencia_cents }` (0 a 5000) | o mesmo, já atualizado. Vale para pedidos novos |
 
 Ao criar a loja:
+
+- o `slug` não pode ser um nome reservado do app (`admin`, `entrar`, `api`, `eu`, `painel` e outros; lista em `SLUGS_RESERVADOS`, `src/lib/admin/lojas.ts`), porque a vitrine fica em `/{slug}`;
+- o `whatsapp` pode vir em qualquer formato (`(11) 98765-4321`); é guardado só com dígitos e com o 55 (`5511987654321`), pronto para `https://wa.me/5511987654321`;
 
 - a configuração da loja (`store_settings`) nasce com os valores padrão;
 - se o dono **ainda não tem conta**, a resposta traz `link_convite`: o link para ele criar a senha. **Não vai e-mail.** O admin manda o link pelo WhatsApp. A tela deve mostrar o link com um botão "Copiar" e "Mandar no WhatsApp", e não guardar o link em lugar nenhum;

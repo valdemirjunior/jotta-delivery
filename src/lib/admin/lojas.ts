@@ -4,6 +4,28 @@
 import { z } from "@/lib/validacao";
 import type { ClienteServico } from "@/lib/supabase/servico";
 
+// A vitrine fica em /{slug}. Estes nomes são rotas do próprio app (ou vão
+// ser) e não podem virar endereço de loja. A mesma lista está no banco
+// (migração 20261204150000_slug_reservado.sql): mudar nos dois lugares.
+export const SLUGS_RESERVADOS = [
+  "admin", "api", "app", "ajuda", "auth", "cadastro", "carrinho", "checkout",
+  "conta", "configuracao", "convite", "entrar", "entregador", "eu", "icons",
+  "jotta", "login", "logout", "loja", "lojas", "manifest", "painel", "pedido",
+  "pedidos", "privacidade", "sacola", "sair", "senha", "suporte", "termos", "www",
+  "dados-teste",
+] as const;
+
+/**
+ * WhatsApp só com dígitos e com o 55 do Brasil: "(11) 98765-4321" vira
+ * "5511987654321". Aceita 10 ou 11 dígitos (DDD + número) ou já com 55.
+ */
+export function normalizarWhatsapp(valor: string): string | null {
+  const digitos = valor.replace(/\D/g, "");
+  if (digitos.length === 10 || digitos.length === 11) return `55${digitos}`;
+  if ((digitos.length === 12 || digitos.length === 13) && digitos.startsWith("55")) return digitos;
+  return null;
+}
+
 export const novaLojaSchema = z.object({
   slug: z
     .string()
@@ -11,10 +33,26 @@ export const novaLojaSchema = z.object({
     .toLowerCase()
     .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use só letras minúsculas, números e hífen")
     .min(2)
-    .max(40),
+    .max(40)
+    .refine((slug) => !(SLUGS_RESERVADOS as readonly string[]).includes(slug), {
+      message: "Esse endereço é reservado pelo sistema. Escolha outro.",
+    }),
   nome_fantasia: z.string().trim().min(2).max(80),
   segment: z.enum(["racao_pet"]).default("racao_pet"),
-  whatsapp: z.string().trim().max(20).optional(),
+  whatsapp: z
+    .string()
+    .trim()
+    .max(30)
+    .optional()
+    .transform((valor, ctx) => {
+      if (!valor) return undefined;
+      const numero = normalizarWhatsapp(valor);
+      if (!numero) {
+        ctx.addIssue({ code: "custom", message: "WhatsApp inválido: use DDD + número, ex.: (11) 98765-4321" });
+        return z.NEVER;
+      }
+      return numero;
+    }),
   dono_email: z.string().trim().toLowerCase().pipe(z.email()),
   dono_nome: z.string().trim().max(80).optional(),
 });

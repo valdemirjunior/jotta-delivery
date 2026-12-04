@@ -6,16 +6,8 @@
 // link para ele criar a senha: o admin manda pelo WhatsApp. Não vai e-mail.
 import { NextResponse } from "next/server";
 import { ErroLoja, criarLoja, listarLojas, novaLojaSchema } from "@/lib/admin/lojas";
-import { obterUsuario } from "@/lib/auth/sessao";
-import { criarClienteServidor } from "@/lib/supabase/servidor";
+import { exigirAdmin } from "@/lib/auth/sessao";
 import { criarClienteServico } from "@/lib/supabase/servico";
-
-async function exigirAdmin() {
-  const usuario = await obterUsuario(await criarClienteServidor());
-  if (!usuario) return NextResponse.json({ erro: "Faça login" }, { status: 401 });
-  if (!usuario.eh_admin) return NextResponse.json({ erro: "Só para o admin da Jotta" }, { status: 403 });
-  return null;
-}
 
 function responderErro(e: unknown) {
   if (e instanceof ErroLoja) return NextResponse.json({ erro: e.message }, { status: e.status });

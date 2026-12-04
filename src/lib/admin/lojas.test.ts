@@ -2,7 +2,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { createClient } from "@supabase/supabase-js";
 import { criarClienteServico } from "@/lib/supabase/servico";
-import { ErroLoja, criarLoja, listarLojas, novaLojaSchema } from "./lojas";
+import { ErroLoja, criarLoja, listarLojas, normalizarWhatsapp, novaLojaSchema } from "./lojas";
 
 const servico = criarClienteServico();
 const sufixo = Date.now().toString(36);
@@ -30,6 +30,30 @@ describe("novaLojaSchema", () => {
   it("recusa slug com espaço ou acento", () => {
     expect(novaLojaSchema.safeParse({ slug: "pet shop", nome_fantasia: "X Y", dono_email: "a@b.co" }).success).toBe(false);
     expect(novaLojaSchema.safeParse({ slug: "petção", nome_fantasia: "X Y", dono_email: "a@b.co" }).success).toBe(false);
+  });
+});
+
+describe("slug reservado e WhatsApp", () => {
+  const base = { nome_fantasia: "Loja X", dono_email: "a@b.co" };
+
+  it("recusa slugs que são rotas do app", () => {
+    for (const slug of ["admin", "entrar", "api", "eu", "painel"]) {
+      expect(novaLojaSchema.safeParse({ ...base, slug }).success).toBe(false);
+    }
+  });
+
+  it("o banco também recusa slug reservado", async () => {
+    const { error } = await servico.from("stores").insert({ slug: "admin", nome_fantasia: "X" });
+    expect(error?.code).toBe("23514");
+  });
+
+  it("guarda o WhatsApp só com dígitos e com 55", () => {
+    expect(normalizarWhatsapp("(11) 98765-4321")).toBe("5511987654321");
+    expect(normalizarWhatsapp("11 3456-7890")).toBe("551134567890");
+    expect(normalizarWhatsapp("+55 11 98765-4321")).toBe("5511987654321");
+    expect(normalizarWhatsapp("98765-4321")).toBeNull();
+    expect(novaLojaSchema.parse({ ...base, slug: "loja-x", whatsapp: "(11) 98765-4321" }).whatsapp).toBe("5511987654321");
+    expect(novaLojaSchema.safeParse({ ...base, slug: "loja-x", whatsapp: "123" }).success).toBe(false);
   });
 });
 

@@ -1,5 +1,7 @@
 // Quem está logado e quais papéis tem.
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { NextResponse } from "next/server";
+import { criarClienteServidor } from "@/lib/supabase/servidor";
 import type { Database } from "@/lib/supabase/tipos-banco";
 
 type Papel = Database["public"]["Enums"]["papel"];
@@ -32,4 +34,14 @@ export async function obterUsuario(
     papeis: lista,
     eh_admin: lista.some((p) => p.papel === "admin"),
   };
+}
+
+/** Para rotas do admin: devolve uma resposta 401/403 se quem chama não for admin, ou null se for. */
+export async function exigirAdmin(): Promise<NextResponse | null> {
+  const usuario = await obterUsuario(await criarClienteServidor());
+  if (!usuario) return NextResponse.json({ erro: "Faça login" }, { status: 401 });
+  if (!usuario.eh_admin) {
+    return NextResponse.json({ erro: "Só para o admin da Jotta" }, { status: 403 });
+  }
+  return null;
 }
